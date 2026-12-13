@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">从 IK 到 MoveIt：让机械臂拿起一个杯子</title>
+<desc id="desc">深蓝背景上的机械臂伸向橙色杯子，虚线表示规划轨迹，圆环标记关节。</desc>
+<defs>
+  <radialGradient id="glow"><stop stop-color="#235363" stop-opacity=".65"/><stop offset="1" stop-color="#111e2b" stop-opacity="0"/></radialGradient>
+  <linearGradient id="link" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#73c7c5"/><stop offset="1" stop-color="#b2e6dc"/></linearGradient>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#accbdb" stroke-opacity=".045"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#efae70"/></marker>
+</defs>
+<rect width="1600" height="900" fill="#111e2b"/>
+<rect width="1600" height="900" fill="url(#grid)"/>
+<ellipse cx="1160" cy="430" rx="530" ry="470" fill="url(#glow)"/>
+<g font-family="Noto Sans CJK SC, sans-serif">
+  <rect x="100" y="135" width="46" height="5" rx="2.5" fill="#8ad7cd"/>
+  <text x="100" y="194" fill="#8ad7cd" font-size="24" font-weight="500" letter-spacing="4">ROBOT ARM NOTES</text>
+  <text x="94" y="331" fill="#f3f4ec" font-size="70" font-weight="700">从 IK</text>
+  <text x="94" y="433" fill="#f3f4ec" font-size="86" font-weight="700">到 MoveIt</text>
+  <text x="100" y="513" fill="#b2c5ce" font-size="29">让机械臂拿起一个杯子</text>
+  <path d="M100 570H475" stroke="#48606c" stroke-width="1.5"/>
+  <text x="100" y="617" fill="#839ca9" font-size="23">运动学</text>
+  <circle cx="200" cy="608" r="3" fill="#547b82"/>
+  <text x="222" y="617" fill="#839ca9" font-size="23">规划</text>
+  <circle cx="299" cy="608" r="3" fill="#547b82"/>
+  <text x="321" y="617" fill="#839ca9" font-size="23">执行</text>
+  <text x="100" y="798" fill="#68828f" font-size="22" letter-spacing="2">elac / 机器人学习笔记</text>
+</g>
+<!-- A single simplified articulated arm, with two-finger gripper around a cup. -->
+<ellipse cx="1125" cy="744" rx="340" ry="28" fill="#08131c" opacity=".6"/>
+<path d="M805 723H1460" stroke="#526b75" stroke-width="3"/>
+<path d="M883 698V645" stroke="#6f939c" stroke-width="45"/>
+<path d="M832 707H934L918 678H848Z" fill="#688b94"/>
+<path d="M883 645L977 351L1164 460L1248 460" fill="none" stroke="#0c1822" stroke-width="57" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M883 645L977 351L1164 460L1248 460" fill="none" stroke="url(#link)" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#152c39" stroke="#b6e9de" stroke-width="8">
+  <circle cx="883" cy="645" r="30"/><circle cx="977" cy="351" r="28"/><circle cx="1164" cy="460" r="22"/>
+</g>
+<g fill="#75c7c1"><circle cx="883" cy="645" r="9"/><circle cx="977" cy="351" r="8"/><circle cx="1164" cy="460" r="6"/></g>
+<path d="M1270 430C1243 394 1262 344 1304 340C1361 333 1396 382 1381 425" fill="none" stroke="#efae70" stroke-width="3" stroke-dasharray="7 10" marker-end="url(#arrow)" opacity=".85"/>
+<path d="M1337 447L1343 520Q1368 532 1393 520L1399 447Z" fill="#e8a36d"/>
+<ellipse cx="1368" cy="447" rx="31" ry="9" fill="#f3c79b"/>
+<ellipse cx="1368" cy="447" rx="23" ry="4.5" fill="#a56644"/>
+<path d="M1397 458C1430 450 1431 504 1397 498" fill="none" stroke="#edb37f" stroke-width="10"/>
+<path d="M1248 460H1290M1290 420V510M1290 420H1337V438M1290 510H1337V492" stroke="#b6e9de" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="1368" cy="478" r="7" fill="none" stroke="#fff0d1" stroke-width="2"/>
+<path d="M1368 463V469M1368 487V493M1353 478H1359M1377 478H1383" stroke="#fff0d1" stroke-width="2"/>
+<!-- Discrete angular and target accents keep the cover readable at card size. -->
+<path d="M938 363A43 43 0 0 1 1002 316" fill="none" stroke="#71b6b3" stroke-width="2" opacity=".7"/>
+<path d="M915 625A38 38 0 0 1 914 665" fill="none" stroke="#71b6b3" stroke-width="2" opacity=".7"/>
+<g font-family="Noto Sans CJK SC, sans-serif" font-size="20" fill="#78a9ae"><text x="1009" y="313">q₂</text><text x="931" y="662">q₁</text></g>
+</svg>
