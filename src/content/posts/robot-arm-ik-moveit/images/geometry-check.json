@@ -1,0 +1,56 @@
+{
+  "ik": {
+    "link_lengths": [
+      205,
+      172,
+      60
+    ],
+    "elbows": [
+      [
+        178.34873473104204,
+        89.05271122305453
+      ],
+      [
+        286.7534851966812,
+        259.949611957121
+      ]
+    ],
+    "wrist": [
+      350,
+      100
+    ],
+    "base": [
+      82,
+      270
+    ]
+  },
+  "collision": {
+    "start": [
+      5,
+      120
+    ],
+    "goal": [
+      100,
+      -70
+    ],
+    "direct_midpoint_collides": true,
+    "simplified_route": [
+      [
+        5,
+        120
+      ],
+      [
+        45,
+        70
+      ],
+      [
+        100,
+        -70
+      ]
+    ],
+    "edge_samples": 13,
+    "circle_radius": 27.0,
+    "link_clearance": 9.0
+  },
+  "note": "Educational 2D geometry only; no hardware or MoveIt execution."
+}
