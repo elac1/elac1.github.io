@@ -9,46 +9,36 @@ import { getPostStream } from '@/utils/draft'
 import '@/styles/home.css'
 
 const stream = await getPostStream()
-const now = Date.now()
-const cutoff = now - 30 * 24 * 60 * 60 * 1000
-const latestIds = new Set(
-  stream
-    .filter((post) => post.data.pubDate.valueOf() >= cutoff && post.data.pubDate.valueOf() <= now)
-    .map((post) => post.id)
-)
+const postsByYear = new Map<number, typeof stream>()
+for (const post of stream) {
+  const year = post.data.pubDate.getFullYear()
+  if (!postsByYear.has(year)) postsByYear.set(year, [])
+  postsByYear.get(year)!.push(post)
+}
+const years = [...postsByYear.keys()].sort((a, b) => b - a)
 ---
 
 <IndexLayout title={themeConfig.site.title} description={themeConfig.site.description}>
-  <div class="home-library" data-home-library>
-    <header class="home-intro">
-      <div>
-        <h1>
-          学习<span class="home-intro-join">与</span>实践<span class="home-intro-period" aria-hidden="true">.</span>
-        </h1>
-        <p>记录机器人、机器视觉与开发中的问题和尝试。</p>
-      </div>
-      <a class="home-text-link" href="/about/">关于这个空间<Icon name="arrow" size={14} /></a>
-    </header>
-    <section class="home-section" aria-labelledby="home-posts-title">
-      <div class="home-section-heading">
-        <div>
-          <h2 id="home-posts-title">最近文章</h2>
-          <span class="home-count">近 30 天</span>
-          <span class="home-count" data-home-count aria-live="polite">{latestIds.size} 篇</span>
-        </div>
-        <a class="home-text-link" href="/archive/">全部 {stream.length} 篇<Icon name="arrow" size={14} /></a>
-      </div>
-      <div class="home-entry-list home-post-list">
-        {stream.map((post, index) => <HomePostCard post={post} latest={latestIds.has(post.id)} eager={index < 4} />)}
-      </div>
-      <p class="home-empty" data-home-empty hidden={latestIds.size > 0}>近一个月暂无文章，可以查看全部文章。</p>
-    </section>
-    <section class="home-section" aria-labelledby="home-projects-title">
-      <div class="home-section-heading">
-        <div>
-          <h2 id="home-projects-title">项目</h2>
-          <span class="home-count">{projects.length} 个</span>
-        </div>
+  <div class="home-library">
+    <h1 class="home-sr-only">文章与项目</h1>
+    {
+      years.map((year) => (
+        <section class="home-list-panel" aria-labelledby={`home-year-${year}`}>
+          <h2 class="home-panel-title" id={`home-year-${year}`}>
+            {year} 年 · {postsByYear.get(year)!.length} 篇
+          </h2>
+          <div class="home-entry-list home-post-list">
+            {postsByYear.get(year)!.map((post, index) => (
+              <HomePostCard post={post} eager={year === years[0] && index < 2} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+    {stream.length === 0 && <p class="home-empty">还没有文章。</p>}
+    <section class="home-list-panel" aria-labelledby="home-projects-title">
+      <div class="home-panel-heading">
+        <h2 class="home-panel-title" id="home-projects-title">项目 · {projects.length} 个</h2>
         <a class="home-text-link" href="/projects/">全部项目<Icon name="arrow" size={14} /></a>
       </div>
       <div class="home-entry-list home-project-list">
@@ -58,25 +48,3 @@ const latestIds = new Set(
     </section>
   </div>
 </IndexLayout>
-
-<script>
-  function initHomeLibrary() {
-    const home = document.querySelector<HTMLElement>('[data-home-library]')
-    if (!home || home.dataset.bound) return
-    home.dataset.bound = 'true'
-    const posts = home.querySelectorAll<HTMLElement>('[data-home-post]')
-    const count = home.querySelector<HTMLElement>('[data-home-count]')!
-    const empty = home.querySelector<HTMLElement>('[data-home-empty]')!
-    const now = Date.now()
-    const cutoff = now - 30 * 24 * 60 * 60 * 1000
-    let visibleCount = 0
-    posts.forEach((post) => {
-      const published = Number(post.dataset.published)
-      post.hidden = published < cutoff || published > now
-      if (!post.hidden) visibleCount++
-    })
-    count.textContent = `${visibleCount} 篇`
-    empty.hidden = visibleCount > 0
-  }
-  document.addEventListener('astro:page-load', initHomeLibrary)
-</script>

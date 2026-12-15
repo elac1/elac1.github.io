@@ -4,12 +4,12 @@ import { getPostSlug } from '@/utils/post'
 import FormattedDate from '@/components/widgets/FormattedDate.astro'
 import Icon from './Icon.astro'
 
-type Props = { post: CollectionEntry<'posts'>; latest: boolean; eager?: boolean }
-const { post, latest, eager = false } = Astro.props
+type Props = { post: CollectionEntry<'posts'>; eager?: boolean }
+const { post, eager = false } = Astro.props
 const href = `/${getPostSlug(post)}/`
 ---
 
-<article class="home-entry" data-home-post data-published={post.data.pubDate.valueOf()} hidden={!latest}>
+<article class="home-entry" data-home-post>
   <a class="home-entry-link" href={href} aria-labelledby={`post-${getPostSlug(post)}`}>
     <div class="home-entry-cover">
       {
@@ -30,11 +30,11 @@ const href = `/${getPostSlug(post)}/`
     <div class="home-entry-body">
       <h3 id={`post-${getPostSlug(post)}`}>{post.data.title}</h3>
       {post.data.description && <p class="home-entry-description">{post.data.description}</p>}
-      <div class="home-entry-meta">
-        <FormattedDate date={post.data.pubDate} context="list" />
-        <div class="home-entry-tags">
-          {post.data.tags.slice(0, 4).map((tag) => <span>#{tag}</span>)}
-        </div>
+    </div>
+    <div class="home-entry-meta">
+      <FormattedDate date={post.data.pubDate} context="list" />
+      <div class="home-entry-tags">
+        {post.data.tags.slice(0, 4).map((tag) => <span>#{tag}</span>)}
       </div>
     </div>
   </a>

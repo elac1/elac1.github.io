@@ -1,6 +1,7 @@
 ---
 import type { Project } from '@/data/projects'
 import Icon from './Icon.astro'
+import FormattedDate from '@/components/widgets/FormattedDate.astro'
 
 type Props = { project: Project }
 const { project } = Astro.props
@@ -20,10 +21,10 @@ const { project } = Astro.props
     <div class="home-entry-body">
       <h3>{project.name}</h3>
       <p class="home-entry-description">{project.description}</p>
-      <div class="home-entry-meta">
-        <span class="home-entry-action">查看项目<Icon name="arrow" size={14} /></span>
-        <div class="home-entry-tags">{project.tech.map((tech) => <span>{tech}</span>)}</div>
-      </div>
+    </div>
+    <div class="home-entry-meta">
+      {project.pubDate && <FormattedDate date={new Date(project.pubDate)} context="list" />}
+      <div class="home-entry-tags">{project.tech.map((tech) => <span>#{tech}</span>)}</div>
     </div>
   </a>
 </article>
