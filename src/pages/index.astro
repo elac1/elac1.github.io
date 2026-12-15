@@ -38,7 +38,7 @@ const latestIds = new Set(
         </div>
         <a class="home-text-link" href="/archive/">全部 {stream.length} 篇<Icon name="arrow" size={14} /></a>
       </div>
-      <div class="home-post-grid">
+      <div class="home-entry-list home-post-list">
         {stream.map((post, index) => <HomePostCard post={post} latest={latestIds.has(post.id)} eager={index < 4} />)}
       </div>
       <p class="home-empty" data-home-empty hidden={latestIds.size > 0}>近一个月暂无文章，可以查看全部文章。</p>
@@ -51,7 +51,7 @@ const latestIds = new Set(
         </div>
         <a class="home-text-link" href="/projects/">全部项目<Icon name="arrow" size={14} /></a>
       </div>
-      <div class="home-project-grid">
+      <div class="home-entry-list home-project-list">
         {projects.map((project) => <HomeProjectCard project={project} />)}
       </div>
       {projects.length === 0 && <p class="home-empty">项目还在整理中。</p>}

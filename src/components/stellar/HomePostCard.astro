@@ -9,9 +9,9 @@ const { post, latest, eager = false } = Astro.props
 const href = `/${getPostSlug(post)}/`
 ---
 
-<article class="home-card" data-home-post data-published={post.data.pubDate.valueOf()} hidden={!latest}>
-  <a class="home-card-link" href={href} aria-labelledby={`post-${getPostSlug(post)}`}>
-    <div class="home-card-cover">
+<article class="home-entry" data-home-post data-published={post.data.pubDate.valueOf()} hidden={!latest}>
+  <a class="home-entry-link" href={href} aria-labelledby={`post-${getPostSlug(post)}`}>
+    <div class="home-entry-cover">
       {
         post.data.cover ? (
           <img
@@ -27,11 +27,14 @@ const href = `/${getPostSlug(post)}/`
         )
       }
     </div>
-    <div class="home-card-body">
+    <div class="home-entry-body">
       <h3 id={`post-${getPostSlug(post)}`}>{post.data.title}</h3>
-      <FormattedDate date={post.data.pubDate} context="list" />
-      <div class="home-card-tags">
-        {post.data.tags.slice(0, 2).map((tag) => <span>#{tag}</span>)}
+      {post.data.description && <p class="home-entry-description">{post.data.description}</p>}
+      <div class="home-entry-meta">
+        <FormattedDate date={post.data.pubDate} context="list" />
+        <div class="home-entry-tags">
+          {post.data.tags.slice(0, 4).map((tag) => <span>#{tag}</span>)}
+        </div>
       </div>
     </div>
   </a>

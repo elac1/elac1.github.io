@@ -6,9 +6,9 @@ type Props = { project: Project }
 const { project } = Astro.props
 ---
 
-<article class="home-card">
-  <a class="home-card-link home-project-card" href={project.href}>
-    <div class="home-card-cover">
+<article class="home-entry">
+  <a class="home-entry-link home-project-card" href={project.href}>
+    <div class="home-entry-cover">
       {
         project.cover ? (
           <img src={project.cover} alt="" loading="lazy" decoding="async" width="640" height="360" />
@@ -17,10 +17,13 @@ const { project } = Astro.props
         )
       }
     </div>
-    <div class="home-card-body">
+    <div class="home-entry-body">
       <h3>{project.name}</h3>
-      <p class="home-project-summary" title={project.description}>{project.description}</p>
-      <div class="home-card-tags">{project.tech.map((tech) => <span>{tech}</span>)}</div>
+      <p class="home-entry-description">{project.description}</p>
+      <div class="home-entry-meta">
+        <span class="home-entry-action">查看项目<Icon name="arrow" size={14} /></span>
+        <div class="home-entry-tags">{project.tech.map((tech) => <span>{tech}</span>)}</div>
+      </div>
     </div>
   </a>
 </article>
