@@ -1,6 +1,7 @@
 ---
-title: '从一个逗猫的想法开始：我的第一次机器人比赛'
+title: '八界杯项目复盘：从方案设计到真机落地'
 pubDate: '2026-12-17'
+cover: '/images/covers/bajie-cat-companion.webp'
 description: '从猫猫陪玩的创意，到第一次真机抓取和完整任务闭环，记录我在第一次八界杯比赛中的机器人开发实践与思考。'
 tags:
   - 机器人
@@ -17,9 +18,10 @@ category: '项目实践'
 
 虽然最终实现的功能与最初的构想还有一些差距，但这次经历让我对机器人开发、产品设计和团队协作有了更具体的认识。
 
-![八界机器人斜侧身展示，搭配暖灰色圆环背景](./images/bajie-opening-v1.webp)
-
-_八界机器人，基于科沃斯官方产品图重新排版。_
+<figure style="max-width: 600px; margin: 2em auto;">
+  <img src="/images/covers/bajie-cat-companion.webp" alt="八界机器人斜侧身展示" width="1200" height="675" style="width: 100%; height: auto; margin: 0;" />
+  <figcaption>八界机器人，基于科沃斯官方产品图重新排版。</figcaption>
+</figure>
 
 ## 01 项目缘起：从三个想法中选择猫猫陪玩
 
