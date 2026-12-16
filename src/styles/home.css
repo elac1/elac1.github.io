@@ -90,8 +90,8 @@ html.dark .home-list-panel {
 
 .home-entry-link {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 9rem;
-  grid-template-areas: 'body cover' 'meta cover';
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  grid-template-areas: 'cover body' 'cover meta';
   align-content: center;
   align-items: center;
   gap: 0.5rem 1.125rem;
@@ -211,7 +211,7 @@ html.dark .home-list-panel {
 
 @media (max-width: 900px) {
   .home-entry-link {
-    grid-template-columns: minmax(0, 1fr) 7rem;
+    grid-template-columns: 8rem minmax(0, 1fr);
     gap: 0.5rem 1rem;
   }
 }
@@ -226,8 +226,8 @@ html.dark .home-list-panel {
   }
 
   .home-entry-link {
-    grid-template-columns: minmax(0, 1fr) 5.5rem;
-    grid-template-areas: 'body cover' 'meta meta';
+    grid-template-columns: 6rem minmax(0, 1fr);
+    grid-template-areas: 'cover body' 'meta meta';
     align-items: start;
     padding: 0.9rem 0.5rem;
     gap: 0.65rem 0.75rem;
