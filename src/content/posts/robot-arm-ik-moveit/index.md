@@ -8,7 +8,7 @@ tags:
   - MoveIt
   - 运动学
   - 运动规划
-category: 学习笔记
+category: '运动规划与控制'
 featured: false
 cover: '/images/covers/unified/robot-arm-ik-moveit.webp'
 ---

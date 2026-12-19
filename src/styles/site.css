@@ -324,10 +324,22 @@ html.dark .search-pill:hover {
 html.dark .post-category {
   color: var(--accent);
 }
+.post-category {
+  text-decoration: none;
+  transition: background-color 0.15s ease-out;
+}
+a.post-category:hover {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
 .post-tag {
   color: var(--text-tertiary);
   font-size: 12px;
   line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.15s ease-out;
+}
+a.post-tag:hover {
+  color: var(--text-primary);
 }
 .post-cover {
   margin: 0 0 1.8rem;

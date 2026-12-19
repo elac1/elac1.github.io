@@ -28,7 +28,7 @@
     <text x="116" y="-4" font-size="19" fill="#64748b" letter-spacing="1">ROS · 机器人 · 记录</text>
   </g>
   <rect x="1320" y="46" width="188" height="50" rx="25" fill="#ffffff" stroke="#bcd0ea" stroke-width="2"/>
-  <text x="1414" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">学习笔记</text>
+  <text x="1414" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">基础与工具</text>
 
   <!-- code panel -->
   <g transform="rotate(-1.6 830 310)" filter="url(#shadow)">

@@ -1,0 +1,43 @@
+---
+import IndexLayout from '@/layouts/IndexLayout.astro'
+import PostCard from '@/components/widgets/PostCard.astro'
+import { themeConfig } from '@/config'
+import { categories } from '@/data/categories'
+import { getAllPublishedPosts } from '@/utils/draft'
+
+export async function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { slug: category.slug },
+    props: { category }
+  }))
+}
+
+const { category } = Astro.props
+const allPosts = await getAllPublishedPosts()
+const posts = allPosts.filter((post) => post.data.category === category.name)
+---
+
+<IndexLayout title={`${category.name} - ${themeConfig.site.title}`} description={category.description}>
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">{category.name}</h1>
+      <p class="page-desc cat-desc">{category.description}</p>
+    </div>
+    <div class="cat-head-right">
+      <p class="page-count">共 {posts.length} 篇</p>
+      <a class="back-link" href="/categories/">← 所有分类</a>
+    </div>
+  </header>
+
+  {
+    posts.length > 0 ? (
+      <div class="post-grid">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    ) : (
+      <p class="page-empty">这个分类下还没有文章。</p>
+    )
+  }
+</IndexLayout>

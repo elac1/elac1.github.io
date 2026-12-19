@@ -9,7 +9,7 @@ tags:
   - Gazebo
   - 机器人
   - 计算机视觉
-category: '垂直领域研究'
+category: '定位与导航'
 featured: false
 ---
 

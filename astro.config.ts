@@ -17,6 +17,11 @@ import path from 'path'
 
 export default defineConfig({
   site: 'https://elac1.github.io',
+  // 旧导航路径保留跳转，避免已有链接失效
+  redirects: {
+    '/narrow': '/categories/',
+    '/notes': '/categories/'
+  },
   image: {
     service: {
       entrypoint: 'astro/assets/services/sharp',

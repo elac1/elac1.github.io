@@ -8,7 +8,7 @@ tags:
   - 具身智能
   - 机器人
   - 模仿学习
-category: 学习笔记
+category: '具身智能'
 featured: false
 ---
 

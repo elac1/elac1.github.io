@@ -8,7 +8,7 @@ tags:
   - Linux
   - 双系统
   - 磁盘分区
-category: 学习笔记
+category: '基础与工具'
 featured: false
 ---
 

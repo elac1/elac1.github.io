@@ -7,7 +7,7 @@ tags:
   - ROS2
   - ROS
   - 机器人
-category: '垂直领域研究'
+category: '基础与工具'
 featured: false
 ---
 

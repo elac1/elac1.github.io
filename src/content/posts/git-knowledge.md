@@ -6,7 +6,7 @@ cover: '/images/covers/unified/git-knowledge.webp'
 tags:
   - Git
   - 工具
-category: 学习笔记
+category: '基础与工具'
 featured: false
 ---
 

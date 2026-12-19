@@ -70,7 +70,7 @@ const draft = isDraftPost(post)
       <h3 class="post-card-title">{post.data.title}</h3>
       {excerpt && <p class="post-card-desc">{excerpt}</p>}
       <div class="post-card-meta">
-        {category && <span>{category}</span>}
+        {category && <span class="post-cat">{category}</span>}
         {category && topTag && <span class="dot" aria-hidden="true"></span>}
         {topTag && <span>{topTag}</span>}
         <span class="post-card-arrow" aria-hidden="true">
@@ -236,6 +236,13 @@ const draft = isDraftPost(post)
     line-height: 1.5;
     white-space: nowrap;
     overflow: hidden;
+  }
+  .post-card-meta .post-cat {
+    color: var(--accent-strong);
+    font-weight: 600;
+  }
+  html.dark .post-card-meta .post-cat {
+    color: var(--accent);
   }
   .post-card-meta .dot {
     width: 3px;

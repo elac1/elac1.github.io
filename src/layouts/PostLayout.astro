@@ -16,10 +16,12 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 import Comments from '@/components/widgets/Comments.astro'
 
 import { themeConfig } from '@/config'
+import { categoryByName } from '@/data/categories'
 
 const { title, pubDate, description, image, cover, category, tags = [], readingTime, toc = [], contentFeatures = {} } = Astro.props as PostLayoutProps
 const coverSrc = cover || image
 
+const categoryInfo = category ? categoryByName.get(category) : undefined
 const postSlug = Astro.url.pathname.split('/').filter(Boolean).pop() || ''
 const ogImage = `/open-graph/${postSlug}.png`
 const shouldRenderToc = themeConfig.post.toc && toc.length > 0
@@ -44,9 +46,17 @@ const shouldRenderLinkCard = themeConfig.post.linkCard && contentFeatures.hasLin
           {
             (category || tags.length > 0) && (
               <div class="post-kicker">
-                {category && <span class="post-category">{category}</span>}
+                {
+                  category && (
+                    categoryInfo ? (
+                      <a class="post-category" href={`/categories/${categoryInfo.slug}/`}>{category}</a>
+                    ) : (
+                      <span class="post-category">{category}</span>
+                    )
+                  )
+                }
                 {tags.slice(0, 3).map((tag) => (
-                  <span class="post-tag">#{tag}</span>
+                  <a class="post-tag" href={`/tags/${encodeURIComponent(tag)}/`}>#{tag}</a>
                 ))}
               </div>
             )

@@ -9,7 +9,7 @@ tags:
   - 图像处理
   - PCA
   - LDA
-category: 学习笔记
+category: '感知与硬件'
 featured: false
 ---
 

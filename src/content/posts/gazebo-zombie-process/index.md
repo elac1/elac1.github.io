@@ -8,7 +8,7 @@ tags:
   - 仿真
   - ROS2
   - 调试
-category: '垂直领域研究'
+category: '建模与仿真'
 featured: true
 ---
 

@@ -8,7 +8,7 @@ tags:
   - Ubuntu
   - ROS2
   - Linux
-category: 学习笔记
+category: '基础与工具'
 featured: false
 ---
 

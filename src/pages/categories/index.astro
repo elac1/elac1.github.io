@@ -1,0 +1,58 @@
+---
+import IndexLayout from '@/layouts/IndexLayout.astro'
+import { themeConfig } from '@/config'
+import { categories } from '@/data/categories'
+import { getAllPublishedPosts } from '@/utils/draft'
+
+const posts = await getAllPublishedPosts()
+const countByCategory = new Map<string, number>()
+const latestByCategory = new Map<string, (typeof posts)[number]>()
+
+for (const post of posts) {
+  const name = post.data.category
+  if (!name) continue
+  countByCategory.set(name, (countByCategory.get(name) || 0) + 1)
+  if (!latestByCategory.has(name)) latestByCategory.set(name, post)
+}
+
+const pad = (n: number) => String(n).padStart(2, '0')
+const mmdd = (date: Date) => `${pad(date.getUTCMonth() + 1)}.${pad(date.getUTCDate())}`
+---
+
+<IndexLayout title={`分类 - ${themeConfig.site.title}`} description="按机器人技术栈方向浏览文章">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">分类</h1>
+      <p class="page-desc cat-desc">按机器人技术栈的几个方向整理：从基础工具、建模仿真，到感知、导航、控制与具身智能。</p>
+    </div>
+    <div class="cat-head-right">
+      <p class="page-count">共 {categories.length} 类</p>
+      <a class="back-link" href="/tags/">全部标签 →</a>
+    </div>
+  </header>
+
+  <div class="category-grid">
+    {
+      categories.map((category, index) => {
+        const count = countByCategory.get(category.name) || 0
+        const latest = latestByCategory.get(category.name)
+        return (
+          <a class="category-card" href={`/categories/${category.slug}/`}>
+            <div class="category-card-top">
+              <span class="category-index">{pad(index + 1)}</span>
+              <span class="category-count">{count} 篇</span>
+            </div>
+            <h2 class="category-name">{category.name}</h2>
+            <p class="category-desc">{category.description}</p>
+            <div class="category-foot">
+              <span class="category-latest">
+                {latest ? `最近更新 ${mmdd(latest.data.pubDate)} · ${latest.data.title}` : '还没有文章'}
+              </span>
+              <span class="category-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+        )
+      })
+    }
+  </div>
+</IndexLayout>

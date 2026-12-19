@@ -7,7 +7,7 @@ tags:
   - ROS2
   - URDF
   - 机器人
-category: '垂直领域研究'
+category: '建模与仿真'
 featured: false
 ---
 

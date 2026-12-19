@@ -5,7 +5,7 @@ description: '从控制板开始，一步步认识舵机、舵机控制板、IMU
 cover: '/images/covers/unified/hardware-basics.webp'
 tags:
   - 硬件
-category: '垂直领域研究'
+category: '感知与硬件'
 featured: false
 ---
 

@@ -5,6 +5,7 @@ import HomeProjectCard from '@/components/stellar/HomeProjectCard.astro'
 import { themeConfig } from '@/config'
 import { projects } from '@/data/projects'
 import { getPostStream } from '@/utils/draft'
+import { categories } from '@/data/categories'
 import '@/styles/home.css'
 
 const stream = await getPostStream()
@@ -12,12 +13,10 @@ const latest = stream[0]
 const recentPosts = stream.slice(0, 6)
 
 const tagCounter = new Map<string, number>()
-const categorySet = new Set<string>()
 for (const post of stream) {
   for (const tag of post.data.tags || []) {
     tagCounter.set(tag, (tagCounter.get(tag) || 0) + 1)
   }
-  if (post.data.category) categorySet.add(post.data.category)
 }
 const topTag = [...tagCounter.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]
 
@@ -93,7 +92,7 @@ const statsJson = JSON.stringify({
 <IndexLayout title={themeConfig.site.title} description={themeConfig.site.description}>
   <h1 class="sr-only">{themeConfig.site.title} · 首页</h1>
 
-  <section class="home-board home-reveal" id="overview" aria-label="博客概览">
+  <section class="home-board home-reveal" id="overview" aria-label="博客概览" data-cats-total={categories.length}>
     <div class="board-head">
       <div class="board-tabs" role="tablist" aria-label="页面区块">
         <a href="#overview" class="active" data-tab>概览</a>
@@ -124,7 +123,7 @@ const statsJson = JSON.stringify({
       </div>
       <div class="stat-card">
         <div class="stat-label">分类</div>
-        <div class="stat-value"><span data-stat="cats">{categorySet.size}</span><small>类</small></div>
+        <div class="stat-value"><span data-stat="cats">{categories.length}</span><small>类</small></div>
       </div>
       <div class="stat-card">
         <div class="stat-label">最常用标签</div>
@@ -260,6 +259,7 @@ const statsJson = JSON.stringify({
         } catch {
           allPosts = []
         }
+        const totalCats = Number((root as HTMLElement).dataset.catsTotal || 0)
         const cells = root.querySelectorAll<HTMLElement>('.heat-cell[data-date]')
         const rangeButtons = root.querySelectorAll<HTMLButtonElement>('.board-range button')
         const setStat = (name: string, value: string) => {
@@ -290,7 +290,7 @@ const statsJson = JSON.stringify({
 
           setStat('posts', String(within.length))
           setStat('tags', String(tagCounts.size))
-          setStat('cats', String(cats.size))
+          setStat('cats', String(days > 0 ? cats.size : totalCats || cats.size))
           setStat('topTag', top ? top[0] : '—')
           setStat('topTagCount', top ? `${top[1]} 篇` : '0 篇')
           setStat('updated', latestDate ? mmddLocal(localDate(latestDate)) : '—')

@@ -8,7 +8,7 @@ tags:
   - LBP
   - 图像处理
   - ROS2
-category: '垂直领域研究'
+category: '感知与硬件'
 featured: false
 ---
 

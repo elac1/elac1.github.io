@@ -6,20 +6,18 @@ import ThemeToggle from '@/components/ui/ThemeToggle.astro'
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/'
 const isProjectDetail = projects.some((project) => project.href.replace(/\/$/, '') === path)
-const knownPrefixes = ['/archive', '/projects', '/narrow', '/about', '/search', '/tags', '/links', '/notes']
+const knownPrefixes = ['/archive', '/projects', '/categories', '/about', '/search', '/tags', '/links']
 const isKnownPage = knownPrefixes.some((prefix) => path === prefix || path.startsWith(prefix + '/'))
 const isArticlePage =
   isProjectDetail ||
   path === '/archive' ||
   path.startsWith('/tags') ||
-  path === '/notes' ||
   (path !== '/' && !isKnownPage)
 
 function isActive(href: string) {
   if (href === '/') return path === '/'
   if (href === '/projects') return path === '/projects' || path.startsWith('/projects/') || isProjectDetail
   if (href === '/archive') return isArticlePage && !isProjectDetail
-  if (href === '/narrow') return path === '/narrow' || path.startsWith('/narrow/')
   return path === href || path.startsWith(href + '/')
 }
 
