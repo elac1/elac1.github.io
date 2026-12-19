@@ -1,139 +1,727 @@
 ---
 import IndexLayout from '@/layouts/IndexLayout.astro'
+import FormattedDate from '@/components/widgets/FormattedDate.astro'
 import { getEntry, render } from 'astro:content'
 import { themeConfig } from '@/config'
+import { categories } from '@/data/categories'
+import { projects } from '@/data/projects'
+import { getAllPublishedPosts, getSortedFilteredPosts } from '@/utils/draft'
+import { getPostSlug } from '@/utils/post'
 
 const aboutEntry = await getEntry('about', 'about')
 const hasContent = aboutEntry?.body ? aboutEntry.body.replace(/<!--[\s\S]*?-->/g, '').trim().length > 0 : false
 const { Content } = hasContent && aboutEntry ? await render(aboutEntry) : { Content: null }
 const techStack = themeConfig.techStack ?? []
+const github = themeConfig.site.github
+const tagline = themeConfig.site.tagline
+
+const articles = await getSortedFilteredPosts()
+const allPublished = await getAllPublishedPosts()
+const latestPosts = articles.slice(0, 5)
+
+const categoryCounts = new Map<string, number>()
+for (const post of allPublished) {
+  const name = post.data.category
+  if (name) categoryCounts.set(name, (categoryCounts.get(name) || 0) + 1)
+}
+
+const firstPost = articles[articles.length - 1]
+const lastPost = articles[0]
+const recordDays =
+  firstPost && lastPost
+    ? Math.max(1, Math.round((lastPost.data.pubDate.valueOf() - firstPost.data.pubDate.valueOf()) / 86400000))
+    : 0
 ---
 
 <IndexLayout title={`关于 - ${themeConfig.site.title}`} description={themeConfig.site.description}>
-  <header class="page-header stack">
-    <h1 class="page-title">关于</h1>
-    <p class="page-desc">一个正在学习 ROS 与机器人技术的记录者，把踩过的坑和想明白的原理写下来。</p>
-  </header>
-
-  <div class="about-grid">
-    <section class="panel about-main">
-      <div class="panel-head">
-        <h2 class="section-title">你好</h2>
-      </div>
-      <div class="about-content">
+  <section class="about-hero">
+    <div class="about-hero-copy">
+      <p class="about-eyebrow"><span aria-hidden="true"></span>ABOUT · 关于</p>
+      <h1 class="about-title">
+        你好，我是 <span class="about-title-accent">elac</span><span class="about-title-dot">.</span>
+      </h1>
+      <div class="about-lead">
         {hasContent && Content ? <Content /> : <p>关于内容尚未填写，可在 src/content/about/about.md 编辑。</p>}
       </div>
+      <div class="about-actions">
+        <a class="about-btn about-btn-primary" href="/archive/">
+          看看文章 <span aria-hidden="true">→</span>
+        </a>
+        {
+          github && (
+            <a class="about-btn" href={github} target="_blank" rel="me noopener noreferrer">
+              GitHub <span class="about-btn-ext" aria-hidden="true">↗</span>
+            </a>
+          )
+        }
+        <a class="about-btn" href="/rss.xml">
+          RSS 订阅
+        </a>
+      </div>
+    </div>
+
+    <aside class="about-profile" aria-label="个人简介">
+      <div class="about-avatar-ring">
+        <img src="/images/avatar.png" alt="elac 的头像" width="240" height="241" />
+      </div>
+      <p class="about-profile-name">elac</p>
+      <p class="about-profile-role">ROS · 机器人 · 记录</p>
+      <p class="about-status"><span class="about-status-dot" aria-hidden="true"></span>正在学习 ROS 2 · MoveIt</p>
       {
         techStack.length > 0 && (
-          <div class="about-focus">
-            <span class="about-label">正在学习</span>
-            <div class="about-tags">
-              {techStack.map((tech) => (
-                <span class="tech-pill">{tech}</span>
-              ))}
-            </div>
-          </div>
+          <ul class="about-tech" aria-label="常用技术栈">
+            {techStack.map((tech) => (
+              <li>{tech}</li>
+            ))}
+          </ul>
         )
       }
+    </aside>
+  </section>
+
+  <section class="about-stats" aria-label="站点概况">
+    <div class="about-stat">
+      <span class="about-stat-label">已发布文章</span>
+      <span class="about-stat-value">{articles.length}<small>篇</small></span>
+    </div>
+    <div class="about-stat">
+      <span class="about-stat-label">技术分类</span>
+      <span class="about-stat-value">{categories.length}<small>类</small></span>
+    </div>
+    <div class="about-stat">
+      <span class="about-stat-label">独立项目</span>
+      <span class="about-stat-value">{projects.length}<small>个</small></span>
+    </div>
+    <div class="about-stat">
+      <span class="about-stat-label">持续记录</span>
+      <span class="about-stat-value">{recordDays}<small>天</small></span>
+    </div>
+  </section>
+
+  <div class="about-layout">
+    <section class="panel about-recent">
+      <div class="panel-head about-panel-head">
+        <h2 class="section-title">最近在写</h2>
+        <a class="section-more" href="/archive/">全部文章 →</a>
+      </div>
+      <div class="about-posts">
+        {
+          latestPosts.map((post) => (
+            <a class="about-post" href={`/${getPostSlug(post)}/`}>
+              <span class="about-post-date">
+                <FormattedDate date={post.data.pubDate} />
+              </span>
+              <span class="about-post-main">
+                <span class="about-post-title">{post.data.title}</span>
+                <span class="about-post-meta">
+                  {post.data.category && <span class="about-post-cat">{post.data.category}</span>}
+                  {post.data.category && post.data.tags?.[0] && <span aria-hidden="true">·</span>}
+                  {post.data.tags?.[0] && <span>{post.data.tags[0]}</span>}
+                </span>
+              </span>
+              <span class="about-post-arrow" aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </div>
     </section>
 
-    <aside class="panel about-side">
-      <div class="panel-head">
-        <h2 class="section-title">站点信息</h2>
-      </div>
-      <dl>
-        <dt>作者</dt>
-        <dd>{themeConfig.site.author}</dd>
-        <dt>站点</dt>
-        <dd><a href={themeConfig.site.website}>{themeConfig.site.website}</a></dd>
-        <dt>GitHub</dt>
-        <dd><a href="https://github.com/elac1" rel="me noopener" target="_blank">github.com/elac1</a></dd>
-        <dt>描述</dt>
-        <dd>{themeConfig.site.description}</dd>
-      </dl>
+    <aside class="about-side">
+      <section class="panel about-cats-panel">
+        <div class="panel-head about-panel-head">
+          <h2 class="section-title">关注的方向</h2>
+          <a class="section-more" href="/categories/">全部分类 →</a>
+        </div>
+        <div class="about-cats">
+          {
+            categories.map((category, index) => (
+              <a class="about-cat" href={`/categories/${category.slug}/`}>
+                <span class="about-cat-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span class="about-cat-name">{category.name}</span>
+                <span class="about-cat-count">{categoryCounts.get(category.name) || 0}</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+      {
+        tagline && (
+          <figure class="about-quote">
+            <blockquote>{tagline}</blockquote>
+            <figcaption>— 本站的座右铭</figcaption>
+          </figure>
+        )
+      }
     </aside>
   </div>
 </IndexLayout>
 
 <style>
-  .about-grid {
+  /* ---------- Hero ---------- */
+  .about-hero {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 16px;
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) 272px;
+    align-items: center;
+    gap: 2.5rem;
+    overflow: hidden;
+    padding: 2.6rem 2.6rem 2.5rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background:
+      linear-gradient(135deg, var(--sheet) 0%, var(--sheet) 52%, var(--accent-soft) 100%);
+    box-shadow: var(--shadow-card);
   }
-  .about-content {
-    color: var(--text-secondary);
-    font-size: 0.9375rem;
-    line-height: 1.9;
+  .about-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(31, 35, 40, 0.1) 1px, transparent 1.2px);
+    background-size: 17px 17px;
+    -webkit-mask-image: linear-gradient(100deg, transparent 5%, #000 62%, #000 100%);
+    mask-image: linear-gradient(100deg, transparent 5%, #000 62%, #000 100%);
+    opacity: 0.55;
+    pointer-events: none;
   }
-  .about-content :global(p) {
-    margin: 0;
+  .about-hero::after {
+    content: '';
+    position: absolute;
+    top: -190px;
+    right: -140px;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 161, 22, 0.16), transparent 64%);
+    pointer-events: none;
   }
-  .about-content :global(p + p) {
-    margin-top: 0.9rem;
+  .about-hero > * {
+    position: relative;
+    z-index: 1;
   }
-  .about-content :global(a) {
-    color: var(--text-primary);
-    text-decoration: underline;
-    text-decoration-color: var(--border-strong);
-    text-underline-offset: 3px;
-  }
-  .about-focus {
+  .about-eyebrow {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    margin-top: 1.35rem;
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--border);
-  }
-  .about-label {
+    gap: 0.6rem;
+    margin: 0 0 1rem;
     color: var(--text-tertiary);
-    font-size: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
   }
-  .about-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
+  .about-eyebrow span {
+    display: inline-block;
+    width: 1.4rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
   }
-  .about-tags .tech-pill {
-    padding: 3px 9px;
-    font-size: 11.5px;
-  }
-  .about-side dl {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 0.65rem 1.25rem;
-    margin: 0.4rem 0 0.9rem;
-  }
-  .about-side dt {
-    color: var(--text-tertiary);
-    font-size: 0.8125rem;
-    line-height: 1.7;
-  }
-  .about-side dd {
+  .about-title {
     margin: 0;
+    font-size: clamp(1.9rem, 3.7vw, 2.65rem);
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: -0.045em;
     color: var(--text-primary);
-    font-size: 0.8125rem;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
   }
-  .about-side a {
+  .about-title-accent {
+    color: var(--accent-strong);
+  }
+  .about-title-dot {
+    color: var(--accent);
+  }
+  .about-lead {
+    max-width: 37rem;
+    margin-top: 1.15rem;
+    color: var(--text-secondary);
+    font-size: 0.975rem;
+    line-height: 1.9;
+  }
+  .about-lead :global(p) {
+    margin: 0;
+  }
+  .about-lead :global(p + p) {
+    margin-top: 0.7rem;
+  }
+  .about-lead :global(a) {
     color: var(--text-primary);
     text-decoration: underline;
     text-decoration-color: var(--border-strong);
     text-underline-offset: 3px;
   }
-  .about-side a:hover {
-    text-decoration-color: var(--text-secondary);
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1.55rem;
   }
-  @media (max-width: 860px) {
-    .about-grid {
+  .about-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--sheet);
+    color: var(--text-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color 0.15s ease-out,
+      border-color 0.15s ease-out,
+      transform 0.15s ease-out;
+  }
+  .about-btn:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-muted);
+    transform: translateY(-1px);
+  }
+  .about-btn-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #1f2328;
+  }
+  .about-btn-primary:hover {
+    border-color: var(--accent-strong);
+    background: var(--accent-strong);
+  }
+  .about-btn-primary span {
+    transition: transform 0.15s ease-out;
+  }
+  .about-btn-primary:hover span {
+    transform: translateX(3px);
+  }
+  .about-btn-ext {
+    color: var(--text-tertiary);
+    font-size: 0.72rem;
+  }
+
+  /* ---------- Profile ---------- */
+  .about-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    text-align: center;
+  }
+  .about-avatar-ring {
+    width: 132px;
+    height: 132px;
+    padding: 4px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--accent), #ffd28a 70%, #bfe3dc);
+    box-shadow: 0 14px 30px rgba(255, 161, 22, 0.2);
+  }
+  .about-avatar-ring img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 3px solid var(--sheet);
+    border-radius: 50%;
+    background: #4a9bd1;
+    object-fit: cover;
+  }
+  .about-profile-name {
+    margin: 0.9rem 0 0;
+    color: var(--text-primary);
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .about-profile-role {
+    margin: 0.25rem 0 0;
+    color: var(--text-tertiary);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+  .about-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.9rem 0 0;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--sheet) 78%, transparent);
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    line-height: 1.4;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .about-status-dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: aboutPulse 2.8s ease-out infinite;
+  }
+  @keyframes aboutPulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(47, 158, 108, 0.38);
+    }
+    50% {
+      box-shadow: 0 0 0 5px rgba(47, 158, 108, 0);
+    }
+  }
+  .about-tech {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .about-tech li {
+    padding: 0.1rem 0.42rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tag-bg) 82%, transparent);
+    color: var(--tag-text);
+    font-size: 0.65rem;
+    line-height: 1.5;
+  }
+
+  /* ---------- Stats ---------- */
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--sheet);
+    box-shadow: var(--shadow-card);
+  }
+  .about-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+    padding: 1rem 1.5rem 0.95rem;
+  }
+  .about-stat + .about-stat {
+    border-left: 1px solid var(--border);
+  }
+  .about-stat-label {
+    color: var(--text-tertiary);
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+  }
+  .about-stat-value {
+    color: var(--text-primary);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .about-stat-value small {
+    margin-left: 0.2rem;
+    color: var(--text-tertiary);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* ---------- Content --- */
+  .about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 16px;
+    align-items: start;
+    margin-top: 16px;
+  }
+  .about-panel-head {
+    margin-bottom: 0.85rem;
+  }
+  .about-recent {
+    padding: 1.3rem 1.4rem 0.9rem;
+  }
+  .about-posts {
+    display: flex;
+    flex-direction: column;
+  }
+  .about-post {
+    display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.9rem 0.55rem;
+    margin: 0 -0.55rem;
+    border-radius: 10px;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.15s ease-out;
+  }
+  .about-post + .about-post {
+    box-shadow: 0 -1px 0 var(--border);
+  }
+  .about-post:hover {
+    background: var(--surface-muted);
+  }
+  .about-post-date {
+    color: var(--text-tertiary);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .about-post-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+  .about-post-title {
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.15s ease-out;
+  }
+  .about-post:hover .about-post-title {
+    color: var(--accent-strong);
+  }
+  .about-post-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-tertiary);
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+  .about-post-cat {
+    color: var(--accent-strong);
+    font-weight: 500;
+  }
+  .about-post-arrow {
+    color: var(--text-tertiary);
+    font-size: 0.9rem;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition:
+      opacity 0.15s ease-out,
+      transform 0.15s ease-out,
+      color 0.15s ease-out;
+  }
+  .about-post:hover .about-post-arrow {
+    color: var(--accent-strong);
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---------- Directions ---------- */
+  .about-cats-panel {
+    padding: 1.3rem 1.4rem 0.9rem;
+  }
+  .about-cats {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0 -0.45rem;
+  }
+  .about-cat {
+    display: grid;
+    grid-template-columns: 1.55rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.58rem 0.45rem;
+    border-radius: 8px;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.15s ease-out;
+  }
+  .about-cat:hover {
+    background: var(--surface-muted);
+  }
+  .about-cat-index {
+    color: var(--text-tertiary);
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .about-cat-name {
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.15s ease-out;
+  }
+  .about-cat:hover .about-cat-name {
+    color: var(--accent-strong);
+  }
+  .about-cat-count {
+    min-width: 1.6rem;
+    padding: 0.08rem 0.45rem;
+    border-radius: 999px;
+    background: var(--surface-muted);
+    color: var(--text-tertiary);
+    font-size: 0.68rem;
+    line-height: 1.5;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.15s ease-out;
+  }
+  .about-cat:hover .about-cat-count {
+    background: var(--sheet);
+  }
+
+  /* ---------- Quote ---------- */
+  .about-quote {
+    position: relative;
+    margin: 16px 0 0;
+    overflow: hidden;
+    padding: 1.45rem 1.5rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--sheet);
+    box-shadow: var(--shadow-card);
+  }
+  .about-quote::before {
+    content: '“';
+    position: absolute;
+    top: -0.35rem;
+    right: 0.9rem;
+    color: var(--accent-soft);
+    font-family: var(--serif);
+    font-size: 5rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .about-quote blockquote {
+    position: relative;
+    margin: 0;
+    color: var(--text-primary);
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.75;
+  }
+  .about-quote figcaption {
+    margin-top: 0.65rem;
+    color: var(--text-tertiary);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Dark ---------- */
+  :global(html.dark) .about-hero {
+    background: linear-gradient(135deg, var(--sheet) 0%, var(--sheet) 50%, #32291d 100%);
+  }
+  :global(html.dark) .about-hero::before {
+    background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.1) 1px, transparent 1.2px);
+  }
+  :global(html.dark) .about-title-accent {
+    color: var(--accent);
+  }
+  :global(html.dark) .about-avatar-ring {
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  }
+  :global(html.dark) .about-btn-primary {
+    color: #1a1a1a;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .about-hero {
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+      padding: 1.8rem 1.6rem 1.9rem;
+    }
+    .about-profile {
+      padding-top: 1.5rem;
+      border-top: 1px dashed var(--border);
+    }
+    .about-avatar-ring {
+      width: 92px;
+      height: 92px;
+    }
+    .about-layout {
       grid-template-columns: 1fr;
     }
-    .about-side dl {
-      grid-template-columns: max-content 1fr;
+  }
+  @media (max-width: 640px) {
+    .about-hero {
+      padding: 1.45rem 1.15rem 1.55rem;
+      border-radius: 16px;
+    }
+    .about-title {
+      font-size: 1.8rem;
+    }
+    .about-lead {
+      font-size: 0.92rem;
+      line-height: 1.85;
+    }
+    .about-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .about-stat {
+      padding: 0.85rem 1rem;
+    }
+    .about-stat + .about-stat {
+      border-left: 0;
+    }
+    .about-stat:nth-child(even) {
+      border-left: 1px solid var(--border);
+    }
+    .about-stat:nth-child(n + 3) {
+      border-top: 1px solid var(--border);
+    }
+    .about-recent,
+    .about-cats-panel {
+      padding: 1.1rem 1rem 0.75rem;
+    }
+    .about-post {
+      grid-template-columns: 4.7rem minmax(0, 1fr) auto;
+      gap: 0.55rem;
+      padding: 0.8rem 0.35rem;
+      margin: 0 -0.35rem;
+    }
+    .about-post-date {
+      font-size: 0.62rem;
+      white-space: nowrap;
+    }
+    .about-post-title {
+      display: -webkit-box;
+      overflow: hidden;
+      font-size: 0.875rem;
+      white-space: normal;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+    .about-quote {
+      padding: 1.25rem 1.2rem 1.1rem;
+    }
+    .about-quote blockquote {
+      font-size: 0.975rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .about-status-dot {
+      animation: none;
+    }
+    .about-btn,
+    .about-post,
+    .about-post-title,
+    .about-post-arrow,
+    .about-cat,
+    .about-cat-name {
+      transition: none;
     }
   }
 </style>
