@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC',sans-serif">
+  <defs>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.7" fill="#c3d2e8"/>
+    </pattern>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f7ff"/>
+      <stop offset="0.55" stop-color="#e7f0fc"/>
+      <stop offset="1" stop-color="#dce9fa"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#1e3a5f" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#paper)"/>
+  <rect width="1600" height="900" fill="url(#dots)" opacity="0.8"/>
+  <circle cx="1330" cy="190" r="420" fill="url(#glow)"/>
+  <circle cx="170" cy="700" r="360" fill="url(#glow)"/>
+
+  <!-- top row -->
+  <g transform="translate(92 80)">
+    <text x="0" y="0" font-size="38" font-weight="800" fill="#0f172a" letter-spacing="-1">elac.</text>
+    <text x="116" y="-4" font-size="19" fill="#64748b" letter-spacing="1">ROS · 机器人 · 记录</text>
+  </g>
+  <rect x="1320" y="46" width="188" height="50" rx="25" fill="#ffffff" stroke="#bcd0ea" stroke-width="2"/>
+  <text x="1414" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">学习笔记</text>
+
+  <!-- code panel -->
+  <g transform="rotate(-1.6 830 310)" filter="url(#shadow)">
+    <rect x="420" y="106" width="830" height="440" rx="20" fill="#0f1b2d"/>
+    <path d="M420 126 Q420 106 440 106 H1230 Q1250 106 1250 126 V156 H420 Z" fill="#16263e"/>
+    <line x1="420" y1="156" x2="1250" y2="156" stroke="#243a58" stroke-width="2"/>
+    <circle cx="454" cy="131" r="7" fill="#ff5f57"/>
+    <circle cx="478" cy="131" r="7" fill="#febc2e"/>
+    <circle cx="502" cy="131" r="7" fill="#28c840"/>
+    <text x="532" y="137" font-size="18" fill="#93a7c2">PR #42 · 任务状态更新</text>
+    <rect x="440" y="344" width="790" height="48" rx="8" fill="#3b1d24" opacity="0.9"/>
+    <rect x="440" y="403" width="790" height="48" rx="8" fill="#10322c" opacity="0.9"/>
+    <g font-size="17" fill="#63778f">
+      <text x="452" y="211">1</text>
+      <text x="452" y="255">2</text>
+      <text x="452" y="299">3</text>
+      <text x="452" y="379">4</text>
+      <text x="452" y="438">5</text>
+      <text x="452" y="503">6</text>
+    </g>
+    <g font-size="20" fill="#dbe7f5" font-family="'Noto Sans Mono','Noto Sans CJK SC',monospace">
+      <text x="488" y="211">Result update(Task&amp; task) {</text>
+      <text x="488" y="255">  if (!task.ok()) {</text>
+      <text x="488" y="299">    log(task.error());</text>
+      <text x="488" y="379" fill="#ffbdb6">  - return Status::FAILED;</text>
+      <text x="488" y="438" fill="#93f0bd">  + return Result::fail(task.error());</text>
+      <text x="488" y="503">  }</text>
+    </g>
+    <ellipse cx="662" cy="368" rx="206" ry="34" fill="none" stroke="#ff9b90" stroke-width="3" stroke-dasharray="9 8" opacity="0.95"/>
+    <text x="488" y="528" font-size="16" fill="#7d93ae">1 file changed  ·  2 lines</text>
+  </g>
+
+  <!-- reviewer note -->
+  <g transform="rotate(3 230 520)" filter="url(#shadow)">
+    <rect x="46" y="440" width="368" height="170" rx="20" fill="#ffffff" stroke="#bfd3ef" stroke-width="2.5"/>
+    <circle cx="98" cy="492" r="26" fill="#dbeafe"/>
+    <text x="98" y="500" text-anchor="middle" font-size="22" font-weight="800" fill="#1d4ed8">审</text>
+    <text x="136" y="484" font-size="15" font-weight="700" fill="#3b82f6" letter-spacing="1.5">REVIEWER</text>
+    <text x="76" y="538" font-size="25" font-weight="700" fill="#0f172a">失败原因丢了，</text>
+    <text x="76" y="572" font-size="25" font-weight="700" fill="#0f172a">调用方只能自己猜？</text>
+  </g>
+
+  <!-- author reply -->
+  <g transform="rotate(-2.4 1392 540)" filter="url(#shadow)">
+    <rect x="1238" y="454" width="318" height="166" rx="20" fill="#ffffff" stroke="#a7e3c3" stroke-width="2.5"/>
+    <circle cx="1290" cy="512" r="26" fill="#dcfce7"/>
+    <path d="M1278 512 L1287 521 L1303 503" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1328" y="506" font-size="15" font-weight="700" fill="#16a34a" letter-spacing="1.5">AUTHOR</text>
+    <text x="1266" y="560" font-size="25" font-weight="700" fill="#0f172a">补上错误信息</text>
+    <text x="1266" y="594" font-size="25" font-weight="700" fill="#0f172a">和对应测试。</text>
+  </g>
+
+  <!-- title block -->
+  <text x="90" y="812" font-size="118" font-weight="900" fill="#0f172a" letter-spacing="-3">Code Review</text>
+  <text x="1512" y="748" text-anchor="end" font-size="30" fill="#475569">在合并之前，</text>
+  <text x="1512" y="792" text-anchor="end" font-size="30" fill="#475569">让另一个人重新看一遍</text>
+  <text x="1512" y="848" text-anchor="end" font-size="20" fill="#8194ad">2026.12.19</text>
+</svg>

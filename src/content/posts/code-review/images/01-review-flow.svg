@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC',sans-serif">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0 H0 V48" fill="none" stroke="#ece6dc" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a94a6"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f9d8f"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c77700"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="800" fill="#fbf8f2"/>
+  <rect width="1600" height="800" fill="url(#grid)" opacity="0.6"/>
+
+  <text x="70" y="72" font-size="34" font-weight="800" fill="#0f172a">一次 Code Review 的完整流程</text>
+  <text x="70" y="108" font-size="20" fill="#8a94a6">审查不是一条流水线，而是一次来回确认</text>
+
+  <rect x="50" y="140" width="1500" height="250" rx="28" fill="#eef8f6" stroke="#d6ebe7" stroke-width="2"/>
+  <rect x="50" y="410" width="1500" height="260" rx="28" fill="#fff6e8" stroke="#f3e0c6" stroke-width="2"/>
+
+  <g>
+    <circle cx="112" cy="194" r="27" fill="#1f9d8f"/>
+    <text x="112" y="202" text-anchor="middle" font-size="21" font-weight="800" fill="#ffffff">提</text>
+    <text x="152" y="190" font-size="24" font-weight="800" fill="#0f172a">提交者</text>
+    <text x="152" y="214" font-size="15" fill="#8a94a6">Author</text>
+  </g>
+  <g>
+    <circle cx="112" cy="464" r="27" fill="#ffa116"/>
+    <text x="112" y="472" text-anchor="middle" font-size="21" font-weight="800" fill="#ffffff">审</text>
+    <text x="152" y="460" font-size="24" font-weight="800" fill="#0f172a">审查者</text>
+    <text x="152" y="484" font-size="15" fill="#8a94a6">Reviewer</text>
+  </g>
+
+  <g>
+    <rect x="220" y="220" width="270" height="100" rx="16" fill="#ffffff" stroke="#cfe5e1" stroke-width="2"/>
+    <text x="244" y="262" font-size="24" font-weight="800" fill="#0f172a">完成修改，创建 PR</text>
+    <text x="244" y="294" font-size="18" fill="#5b667a">目的 · 改动 · 测试</text>
+  </g>
+  <path d="M355 320 V512" fill="none" stroke="#8a94a6" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arr)"/>
+  <text x="372" y="356" font-size="17" fill="#8a94a6">提交 PR</text>
+
+  <g>
+    <rect x="220" y="520" width="270" height="100" rx="16" fill="#ffffff" stroke="#f1dcc0" stroke-width="2"/>
+    <text x="244" y="562" font-size="24" font-weight="800" fill="#0f172a">阅读描述</text>
+    <text x="244" y="594" font-size="18" fill="#5b667a">先看整体，再查关键逻辑</text>
+  </g>
+  <path d="M490 570 H584" fill="none" stroke="#8a94a6" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arr)"/>
+
+  <g>
+    <rect x="590" y="520" width="260" height="100" rx="16" fill="#ffffff" stroke="#f1dcc0" stroke-width="2"/>
+    <text x="614" y="562" font-size="24" font-weight="800" fill="#0f172a">提出审查意见</text>
+    <text x="614" y="594" font-size="18" fill="#5b667a">原因 + 影响 + 建议</text>
+  </g>
+  <path d="M850 570 H914" fill="none" stroke="#8a94a6" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arr)"/>
+
+  <g>
+    <rect x="920" y="515" width="300" height="110" rx="18" fill="#fff7e8" stroke="#ffcf80" stroke-width="2"/>
+    <text x="1070" y="564" text-anchor="middle" font-size="24" font-weight="800" fill="#b36a00">还有阻塞问题吗？</text>
+    <text x="1070" y="594" text-anchor="middle" font-size="17" fill="#c77700">是 → 继续修改　否 → 通过</text>
+  </g>
+
+  <g>
+    <rect x="850" y="220" width="260" height="100" rx="16" fill="#ffffff" stroke="#cfe5e1" stroke-width="2"/>
+    <text x="874" y="262" font-size="24" font-weight="800" fill="#0f172a">按意见修改</text>
+    <text x="874" y="294" font-size="18" fill="#5b667a">补测试，说明改动</text>
+  </g>
+
+  <g>
+    <rect x="1250" y="220" width="230" height="100" rx="16" fill="#1f9d8f"/>
+    <text x="1365" y="264" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff">合并到 main</text>
+    <text x="1365" y="294" text-anchor="middle" font-size="17" fill="#d9f2ed">共同承担影响</text>
+  </g>
+
+  <path d="M1000 515 V430 H980 V326" fill="none" stroke="#c77700" stroke-width="3" stroke-linecap="round" marker-end="url(#arrO)"/>
+  <text x="1016" y="490" font-size="17" fill="#c77700">否：继续修改</text>
+
+  <path d="M1170 515 V435 H1365 V326" fill="none" stroke="#1f9d8f" stroke-width="3" stroke-linecap="round" marker-end="url(#arrT)"/>
+  <text x="1250" y="425" font-size="17" fill="#1f9d8f">是：审查通过</text>
+
+  <path d="M865 320 V450 H720 V514" fill="none" stroke="#1f9d8f" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 10" marker-end="url(#arrT)"/>
+  <text x="736" y="492" font-size="17" fill="#1f9d8f">修改后，再次审查</text>
+</svg>
