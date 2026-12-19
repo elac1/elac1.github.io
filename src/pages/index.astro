@@ -1,50 +1,385 @@
 ---
 import IndexLayout from '@/layouts/IndexLayout.astro'
-import HomePostCard from '@/components/stellar/HomePostCard.astro'
+import PostCard from '@/components/widgets/PostCard.astro'
 import HomeProjectCard from '@/components/stellar/HomeProjectCard.astro'
-import Icon from '@/components/stellar/Icon.astro'
 import { themeConfig } from '@/config'
 import { projects } from '@/data/projects'
 import { getPostStream } from '@/utils/draft'
 import '@/styles/home.css'
 
 const stream = await getPostStream()
-const postsByYear = new Map<number, typeof stream>()
+const latest = stream[0]
+const recentPosts = stream.slice(0, 6)
+
+const tagCounter = new Map<string, number>()
+const categorySet = new Set<string>()
 for (const post of stream) {
-  const year = post.data.pubDate.getFullYear()
-  if (!postsByYear.has(year)) postsByYear.set(year, [])
-  postsByYear.get(year)!.push(post)
+  for (const tag of post.data.tags || []) {
+    tagCounter.set(tag, (tagCounter.get(tag) || 0) + 1)
+  }
+  if (post.data.category) categorySet.add(post.data.category)
 }
-const years = [...postsByYear.keys()].sort((a, b) => b - a)
+const topTag = [...tagCounter.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]
+
+const pad = (n: number) => String(n).padStart(2, '0')
+const mmdd = (date: Date) => `${pad(date.getUTCMonth() + 1)}.${pad(date.getUTCDate())}`
+
+/* ---------- 写作热力图（按年） ---------- */
+const today = new Date()
+const heatYear = today.getFullYear()
+const yearStart = Date.UTC(heatYear, 0, 1)
+const yearEnd = Date.UTC(heatYear, 11, 31)
+const startWeekday = (new Date(yearStart).getUTCDay() + 6) % 7 // 周一为第 0 天
+const dayCount = Math.round((yearEnd - yearStart) / 86400000) + 1
+const weekCount = Math.ceil((startWeekday + dayCount) / 7)
+
+const postsByDay = new Map<string, { titles: string[]; count: number }>()
+for (const post of stream) {
+  const key = post.data.pubDate.toISOString().slice(0, 10)
+  const entry = postsByDay.get(key) || { titles: [], count: 0 }
+  entry.titles.push(post.data.title)
+  entry.count += 1
+  postsByDay.set(key, entry)
+}
+
+type HeatCell = {
+  key: string
+  label: string
+  count: number
+  level: number
+  titles: string
+  blank?: boolean
+}
+const cells: HeatCell[] = []
+for (let i = 0; i < weekCount * 7; i++) {
+  const offset = i - startWeekday
+  if (offset < 0 || offset >= dayCount) {
+    cells.push({ key: '', label: '', count: 0, level: 0, titles: '', blank: true })
+    continue
+  }
+  const date = new Date(yearStart + offset * 86400000)
+  const key = date.toISOString().slice(0, 10)
+  const label = `${date.getUTCFullYear()}.${pad(date.getUTCMonth() + 1)}.${pad(date.getUTCDate())}`
+  const entry = postsByDay.get(key)
+  const count = entry?.count || 0
+  const level = count === 0 ? 0 : count === 1 ? 2 : count === 2 ? 3 : 4
+  cells.push({
+    key,
+    label,
+    count,
+    level,
+    titles: (entry?.titles || []).join('、')
+  })
+}
+
+const monthLabels: { label: string; col: number; span: number }[] = []
+for (let m = 0; m < 12; m++) {
+  const first = new Date(Date.UTC(heatYear, m, 1))
+  const offset = Math.round((first.getTime() - yearStart) / 86400000)
+  const col = Math.floor((startWeekday + offset) / 7)
+  monthLabels.push({ label: `${m + 1}月`, col, span: Math.min(3, weekCount - col) })
+}
+const postsInHeatYear = stream.filter((p) => p.data.pubDate.getUTCFullYear() === heatYear).length
+
+const statsJson = JSON.stringify({
+  posts: stream.map((p) => ({
+    d: p.data.pubDate.toISOString().slice(0, 10),
+    tags: p.data.tags || [],
+    cat: p.data.category || ''
+  })).map(({ d, tags, cat }) => ({ d, tags, cat }))
+}).replace(/</g, '\\u003c')
 ---
 
 <IndexLayout title={themeConfig.site.title} description={themeConfig.site.description}>
-  <div class="home-library">
-    <h1 class="home-sr-only">文章与项目</h1>
-    {
-      years.map((year) => (
-        <section class="home-list-panel" aria-labelledby={`home-year-${year}`}>
-          <h2 class="home-panel-title" id={`home-year-${year}`}>
-            {year} 年 · {postsByYear.get(year)!.length} 篇
-          </h2>
-          <div class="home-entry-list home-post-list">
-            {postsByYear.get(year)!.map((post, index) => (
-              <HomePostCard post={post} eager={year === years[0] && index < 2} />
-            ))}
-          </div>
-        </section>
-      ))
-    }
-    {stream.length === 0 && <p class="home-empty">还没有文章。</p>}
-    <section class="home-list-panel" aria-labelledby="home-projects-title">
-      <div class="home-panel-heading">
-        <h2 class="home-panel-title" id="home-projects-title">项目 · {projects.length} 个</h2>
-        <a class="home-text-link" href="/projects/">全部项目<Icon name="arrow" size={14} /></a>
+  <h1 class="sr-only">{themeConfig.site.title} · 首页</h1>
+
+  <section class="home-board home-reveal" id="overview" aria-label="博客概览">
+    <div class="board-head">
+      <div class="board-tabs" role="tablist" aria-label="页面区块">
+        <a href="#overview" class="active" data-tab>概览</a>
+        <a href="#recent-posts" data-tab>文章</a>
+        <a href="#featured-projects" data-tab>项目</a>
       </div>
-      <div class="home-entry-list home-project-list">
+      <div class="board-head-right">
+        <span class="study-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          正在学习 ROS 2 · MoveIt
+        </span>
+        <div class="board-range" role="group" aria-label="统计时间范围">
+          <button type="button" class="active" data-range="all" aria-pressed="true">全部</button>
+          <button type="button" data-range="30" aria-pressed="false">30 天</button>
+          <button type="button" data-range="7" aria-pressed="false">7 天</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">文章总数</div>
+        <div class="stat-value"><span data-stat="posts">{stream.length}</span><small>篇</small></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">累计标签</div>
+        <div class="stat-value"><span data-stat="tags">{tagCounter.size}</span><small>个</small></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">分类</div>
+        <div class="stat-value"><span data-stat="cats">{categorySet.size}</span><small>类</small></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">最常用标签</div>
+        <div class="stat-value">
+          <span class="orange" data-stat="topTag">{topTag ? topTag[0] : '—'}</span>
+          <small data-stat="topTagCount">{topTag ? `${topTag[1]} 篇` : '0 篇'}</small>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">最近更新</div>
+        <div class="stat-value"><span data-stat="updated">{latest ? mmdd(latest.data.pubDate) : '—'}</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">项目</div>
+        <div class="stat-value">{projects.length}<small>个</small></div>
+      </div>
+    </div>
+
+    <div class="heat-head">
+      <div class="heat-title">
+        写作轨迹
+        <small>{heatYear} 年 · {postsInHeatYear} 篇文章</small>
+      </div>
+      <div class="heat-legend" aria-hidden="true">
+        少
+        <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>
+        多
+      </div>
+    </div>
+    <div class="heat-wrap">
+      <div class="heat-months" style={`grid-template-columns: repeat(${weekCount}, minmax(0, 1fr));`}>
+        {monthLabels.map((month) => (
+          <span style={`grid-column: ${month.col + 1} / span ${month.span};`}>{month.label}</span>
+        ))}
+      </div>
+      <div class="heat" role="img" aria-label={`${heatYear} 年写作热力图，共 ${postsInHeatYear} 篇文章`} style={`grid-template-columns: repeat(${weekCount}, minmax(0, 1fr));`}>
+        {cells.map((cell) =>
+          cell.blank ? (
+            <span class="heat-cell blank" aria-hidden="true"></span>
+          ) : (
+            <span
+              class:list={['heat-cell', `level-${cell.level}`]}
+              data-level={cell.level}
+              data-date={cell.key}
+              data-label={cell.label}
+              data-count={cell.count || undefined}
+              data-titles={cell.titles || undefined}
+              aria-label={cell.count ? `${cell.label}：${cell.titles}` : undefined}
+            ></span>
+          )
+        )}
+      </div>
+    </div>
+    <div class="heat-foot">
+      <span class="heat-hint">点亮的格子是发布文章的日子，悬停可以查看当天写了什么</span>
+      <span>共 {postsInHeatYear} 篇</span>
+    </div>
+  </section>
+
+  <section class="section-block home-reveal" id="recent-posts">
+    <div class="section-head">
+      <h2 class="section-heading">
+        最近文章
+        {latest && <span class="section-meta">更新于 {mmdd(latest.data.pubDate)}</span>}
+      </h2>
+      <a class="section-link" href="/archive/">
+        全部文章
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m13 6 6 6-6 6"></path>
+        </svg>
+      </a>
+    </div>
+    {recentPosts.length > 0 ? (
+      <div class="post-grid home-posts">
+        {recentPosts.map((post, index) => <PostCard post={post} eager={index < 3} />)}
+      </div>
+    ) : (
+      <p class="page-empty">还没有文章，先写一篇吧。</p>
+    )}
+  </section>
+
+  <section class="section-block home-reveal" id="featured-projects">
+    <div class="section-head">
+      <h2 class="section-heading">
+        精选项目
+        <span class="section-meta">{projects.length} 个</span>
+      </h2>
+      <a class="section-link" href="/projects/">
+        全部项目
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m13 6 6 6-6 6"></path>
+        </svg>
+      </a>
+    </div>
+    {projects.length > 0 ? (
+      <div class="project-list-wrap">
         {projects.map((project) => <HomeProjectCard project={project} />)}
       </div>
-      {projects.length === 0 && <p class="home-empty">项目还在整理中。</p>}
-    </section>
-  </div>
+    ) : (
+      <p class="page-empty">项目还在整理中。</p>
+    )}
+  </section>
+
+  <script type="application/json" id="home-stats-data" set:html={statsJson}></script>
+  <div class="heat-tip" id="heat-tip" role="tooltip" aria-hidden="true"></div>
+
+  <script>
+    ;(function () {
+      function pad(n: number) {
+        return String(n).padStart(2, '0')
+      }
+
+      function init() {
+        const root = document.getElementById('overview')
+        if (!root || (root as HTMLElement).dataset.homeInit) return
+        ;(root as HTMLElement).dataset.homeInit = '1'
+
+        /* ---------- 区块 tab ---------- */
+        const tabs = root.querySelectorAll<HTMLElement>('.board-tabs a[data-tab]')
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            tabs.forEach((t) => t.classList.toggle('active', t === tab))
+          })
+        })
+
+        /* ---------- 范围筛选：统计与热力图 ---------- */
+        const dataEl = document.getElementById('home-stats-data')
+        let allPosts: { d: string; tags: string[]; cat: string }[] = []
+        try {
+          allPosts = dataEl ? JSON.parse(dataEl.textContent || '{}').posts || [] : []
+        } catch {
+          allPosts = []
+        }
+        const cells = root.querySelectorAll<HTMLElement>('.heat-cell[data-date]')
+        const rangeButtons = root.querySelectorAll<HTMLButtonElement>('.board-range button')
+        const setStat = (name: string, value: string) => {
+          const el = root.querySelector<HTMLElement>(`[data-stat="${name}"]`)
+          if (el) el.textContent = value
+        }
+        const localDate = (d: string) => {
+          const [y, m, day] = d.split('-').map(Number)
+          return new Date(y, m - 1, day)
+        }
+        const mmddLocal = (date: Date) => `${pad(date.getMonth() + 1)}.${pad(date.getDate())}`
+
+        function applyRange(days: number) {
+          const now = new Date()
+          const cutoff = days > 0 ? new Date(now.getFullYear(), now.getMonth(), now.getDate() - (days - 1)) : null
+          const within = cutoff ? allPosts.filter((p) => localDate(p.d) >= cutoff) : allPosts
+
+          const tagCounts = new Map<string, number>()
+          const cats = new Set<string>()
+          within.forEach((p) => {
+            ;(p.tags || []).forEach((tag) => tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1))
+            if (p.cat) cats.add(p.cat)
+          })
+          const top = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]
+          const latestDate = within.length
+            ? within.reduce((max, p) => (p.d > max ? p.d : max), within[0].d)
+            : ''
+
+          setStat('posts', String(within.length))
+          setStat('tags', String(tagCounts.size))
+          setStat('cats', String(cats.size))
+          setStat('topTag', top ? top[0] : '—')
+          setStat('topTagCount', top ? `${top[1]} 篇` : '0 篇')
+          setStat('updated', latestDate ? mmddLocal(localDate(latestDate)) : '—')
+
+          cells.forEach((cell) => {
+            const key = cell.dataset.date || ''
+            cell.classList.toggle('past', !!cutoff && localDate(key) < cutoff)
+          })
+        }
+
+        rangeButtons.forEach((button) => {
+          button.addEventListener('click', () => {
+            rangeButtons.forEach((b) => {
+              const active = b === button
+              b.classList.toggle('active', active)
+              b.setAttribute('aria-pressed', active ? 'true' : 'false')
+            })
+            applyRange(Number(button.dataset.range) || 0)
+          })
+        })
+
+        /* ---------- 热力图悬停提示 ---------- */
+        const tip = document.getElementById('heat-tip')
+        if (tip) {
+          const show = (target: HTMLElement, x: number, y: number) => {
+            const count = Number(target.dataset.count || 0)
+            if (!count) return
+            tip.innerHTML = ''
+            const date = document.createElement('b')
+            date.textContent = target.dataset.label || ''
+            tip.appendChild(date)
+            tip.appendChild(document.createTextNode(` · ${target.dataset.titles || ''}`))
+            tip.style.left = `${x}px`
+            tip.style.top = `${y}px`
+            tip.classList.add('show')
+            tip.setAttribute('aria-hidden', 'false')
+          }
+          const hide = () => {
+            tip.classList.remove('show')
+            tip.setAttribute('aria-hidden', 'true')
+          }
+          cells.forEach((cell) => {
+            if (!cell.dataset.count) return
+            cell.addEventListener('pointerenter', (event) => show(cell, event.clientX, event.clientY))
+            cell.addEventListener('pointermove', (event) => {
+              if (tip.classList.contains('show')) {
+                tip.style.left = `${event.clientX}px`
+                tip.style.top = `${event.clientY}px`
+              }
+            })
+            cell.addEventListener('pointerleave', hide)
+            cell.addEventListener('focus', () => {
+              const rect = cell.getBoundingClientRect()
+              show(cell, rect.left + rect.width / 2, rect.top)
+            })
+            cell.addEventListener('blur', hide)
+          })
+        }
+      }
+
+      document.addEventListener('astro:page-load', init)
+      if (document.readyState === 'complete' || document.readyState === 'interactive') init()
+    })()
+  </script>
 </IndexLayout>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  #overview,
+  #recent-posts,
+  #featured-projects {
+    scroll-margin-top: 84px;
+  }
+  .project-list-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .heat-months {
+    display: grid;
+  }
+</style>

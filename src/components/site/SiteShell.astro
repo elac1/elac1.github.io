@@ -1,0 +1,98 @@
+---
+import { themeConfig } from '@/config'
+import { navItems } from '@/data/nav'
+import { projects } from '@/data/projects'
+import ThemeToggle from '@/components/ui/ThemeToggle.astro'
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const isProjectDetail = projects.some((project) => project.href.replace(/\/$/, '') === path)
+const knownPrefixes = ['/archive', '/projects', '/narrow', '/about', '/search', '/tags', '/links', '/notes']
+const isKnownPage = knownPrefixes.some((prefix) => path === prefix || path.startsWith(prefix + '/'))
+const isArticlePage =
+  isProjectDetail ||
+  path === '/archive' ||
+  path.startsWith('/tags') ||
+  path === '/notes' ||
+  (path !== '/' && !isKnownPage)
+
+function isActive(href: string) {
+  if (href === '/') return path === '/'
+  if (href === '/projects') return path === '/projects' || path.startsWith('/projects/') || isProjectDetail
+  if (href === '/archive') return isArticlePage && !isProjectDetail
+  if (href === '/narrow') return path === '/narrow' || path.startsWith('/narrow/')
+  return path === href || path.startsWith(href + '/')
+}
+
+const year = new Date().getFullYear()
+---
+
+<a class="site-skip" href="#main-content">跳到正文</a>
+
+<header class="topbar" data-pagefind-ignore>
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label={`${themeConfig.site.author} 的首页`}>
+      <span class="brand-name">{themeConfig.site.author}<span>.</span></span>
+      <span class="brand-sub">ROS · 机器人 · 记录</span>
+    </a>
+
+    <nav class="site-nav" aria-label="主要导航">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={{ active: isActive(item.href) }}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="topbar-right">
+      <a class="search-pill" href="/search/" aria-label="搜索文章">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.6-3.6"></path>
+        </svg>
+        <span>搜索文章</span>
+        <kbd>/</kbd>
+      </a>
+      {themeConfig.general.themeToggle && <ThemeToggle />}
+    </div>
+  </div>
+</header>
+
+<div class="site-main">
+  <slot />
+</div>
+
+{themeConfig.general.footer && (
+  <footer class="site-footer" data-pagefind-ignore>
+    <div class="wrap footer-inner">
+      <span>© {year} {themeConfig.site.author} · 持续记录，保持好奇。</span>
+      <span class="footer-links">
+        {themeConfig.site.github && (
+          <a href={themeConfig.site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        )}
+        <a href="/rss.xml">RSS</a>
+        <a href="/about/">关于</a>
+      </span>
+    </div>
+  </footer>
+)}
+
+<script is:inline>
+  ;(function () {
+    if (window.__siteShortcutBound) return
+    window.__siteShortcutBound = true
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return
+      const target = event.target
+      const tag = target && target.tagName ? target.tagName.toLowerCase() : ''
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable)) return
+      event.preventDefault()
+      window.location.href = '/search/'
+    })
+  })()
+</script>

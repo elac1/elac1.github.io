@@ -9,7 +9,12 @@ export interface TOCProps {
 export interface PostLayoutProps {
   title: string
   pubDate: Date
+  description?: string
   image?: string
+  cover?: string
+  category?: string
+  tags?: string[]
+  kind?: string
   readingTime?: ReadingTime
   toc?: TOCItem[]
   contentFeatures?: ContentFeatures

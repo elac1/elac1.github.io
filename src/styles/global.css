@@ -5,11 +5,11 @@
 :root {
   /* Layout —— 全站统一宽度与间距 */
   --content-width: 25rem;
-  --layout-max: 56rem; /* 列表页 / Header / Footer / 文章容器统一宽度 */
-  --prose-pad-x: 2.25rem; /* 阅读面板左右内边距：正文实际行长约 48.5rem */
-  --space-page-top: 3rem;
-  --space-section: 2.5rem;
-  --radius-card: 14px;
+  --layout-max: 70rem; /* 列表页 / Header / Footer 统一最大宽度 */
+  --prose-pad-x: 2.5rem;
+  --space-page-top: 1.75rem;
+  --space-section: 2rem;
+  --radius-card: 16px;
   --radius-pill: 999px;
 
   /* Typography —— 中英混排字体栈，中文优先系统字体 */
@@ -21,9 +21,10 @@
   --mono: 'SF Mono', SFMono-Regular, ui-monospace, 'JetBrains Mono', Menlo, Consolas,
     'PingFang SC', monospace;
 
-  --font-size-s: 0.875rem;   /* 14px */
-  --font-size-m: 1rem;       /* 16px */
-  --font-size-l: 1.125rem;   /* 18px */
+  --font-size-s: 0.875rem;
+  --font-size-m: 0.9375rem;
+  --font-size-l: 1.125rem;
+  --font-size-xl: 1.25rem;
 
   --font-weight-light: 400;
   --font-weight-regular: 400;
@@ -32,114 +33,126 @@
 
   --spacing-s: -0.01em;
   --spacing-m: 0;
-  --spacing-cjk: 0.005em; /* 中文正文轻微字距，更透气 */
+  --spacing-cjk: 0.005em;
 
-  /* Light Mode Colors (Default) */
-  --page-bg: #fbfbfc; /* 全局页面底色（几乎纯白，更通透） */
-  --sheet: #ffffff;   /* 文章阅读面板底色 */
-  --header-bg: rgba(255, 255, 255, 0.72); /* 悬浮玻璃头部底色 */
-  --accent: #6f5bd6;  /* 唯一强调色：标签与激活态 */
-  --tag-bg: #f1eeff;  /* 标签胶囊底色（浅紫） */
-  --tag-text: #6f5bd6; /* 标签胶囊文字 */
-  --bg: #ffffff;
-  --text-primary: rgba(0, 0, 0, 0.88);
-  --text-secondary: rgba(0, 0, 0, 0.55);
-  --text-tertiary: rgba(0, 0, 0, 0.32);
-  --border: rgba(0, 0, 0, 0.08);
-  --border-strong: rgba(0, 0, 0, 0.14);
-  --selection: rgba(0, 0, 0, 0.06);
-  --code-bg: rgba(0, 0, 0, 0.035);
-  --surface-hover: rgba(0, 0, 0, 0.05);
-  --mark: #fff8b8;
-
-  /* Syntax Theme  */
-  --astro-code-foreground: rgba(0, 0, 0, 0.85);
-  --astro-code-background: rgba(0, 0, 0, 0.025);
-  --astro-code-token-constant: rgba(0, 0, 0, 0.85);
-  --astro-code-token-string: rgba(0, 0, 0, 0.85);
-  --astro-code-token-comment: rgba(0, 0, 0, 0.35);
-  --astro-code-token-keyword: rgba(0, 0, 0, 0.55);
-  --astro-code-token-parameter: rgba(0, 0, 0, 0.85);
-  --astro-code-token-function: rgba(0, 0, 0, 0.85);
-  --astro-code-token-string-expression: rgba(0, 0, 0, 0.55);
-  --astro-code-token-punctuation: rgba(0, 0, 0, 0.55);
-  --astro-code-token-link: rgba(0, 0, 0, 0.55);
-
-  /* Card Surfaces（卡片、面板） */
+  /* Light Mode Colors (Default) —— 浅灰底 + 白色卡片 + LeetCode 橙 */
+  --page-bg: #f5f6f8;
+  --bg: #f5f6f8;
+  --sheet: #ffffff;
   --surface: #ffffff;
-  --surface-border: rgba(0, 0, 0, 0.08);
-  --surface-muted: rgba(0, 0, 0, 0.03);
+  --surface-border: #e4e7ec;
+  --surface-muted: #f1f3f6;
+  --surface-hover: #eef1f4;
+  --header-bg: rgba(255, 255, 255, 0.88);
+  --accent: #ffa116;
+  --accent-strong: #e88900;
+  --accent-soft: #fff4e5;
+  --tag-bg: #f1f3f6;
+  --tag-text: #5c6470;
+  --text-primary: #1f2328;
+  --text-secondary: #5c6470;
+  --text-tertiary: #8b929c;
+  --border: #e4e7ec;
+  --border-strong: #d4d9e0;
+  --selection: rgba(255, 161, 22, 0.22);
+  --code-bg: #f1f3f6;
+  --mark: #fff0c2;
+  --stat-bg: #f6f7f9;
+  --green: #2f9e6c;
+  --surface-elevated: #ffffff;
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.03), 0 12px 32px rgba(16, 24, 40, 0.06);
+  --shadow-card-hover: 0 2px 4px rgba(16, 24, 40, 0.04), 0 18px 40px rgba(16, 24, 40, 0.1);
+
+  /* Heatmap */
+  --heat-0: #eef0f3;
+  --heat-1: #cfe0fa;
+  --heat-2: #9cc0f5;
+  --heat-3: #5b97ee;
+  --heat-4: #2f7bf6;
+
+  /* Syntax Theme —— 浅色 */
+  --astro-code-foreground: #24292f;
+  --astro-code-background: #f6f7f9;
+  --astro-code-token-constant: #0550ae;
+  --astro-code-token-string: #0a3069;
+  --astro-code-token-comment: #6e7781;
+  --astro-code-token-keyword: #cf222e;
+  --astro-code-token-parameter: #24292f;
+  --astro-code-token-function: #8250df;
+  --astro-code-token-string-expression: #0a3069;
+  --astro-code-token-punctuation: #24292f;
+  --astro-code-token-link: #0969da;
 }
 
 /* Light Mode (Explicit) */
 html.light {
-  --page-bg: #fbfbfc;
+  --page-bg: #f5f6f8;
+  --bg: #f5f6f8;
   --sheet: #ffffff;
-  --header-bg: rgba(255, 255, 255, 0.72);
-  --accent: #6f5bd6;
-  --tag-bg: #f1eeff;
-  --tag-text: #6f5bd6;
-  --bg: #ffffff;
-  --text-primary: rgba(0, 0, 0, 0.88);
-  --text-secondary: rgba(0, 0, 0, 0.55);
-  --text-tertiary: rgba(0, 0, 0, 0.32);
-  --border: rgba(0, 0, 0, 0.08);
-  --border-strong: rgba(0, 0, 0, 0.14);
-  --selection: rgba(0, 0, 0, 0.06);
-  --code-bg: rgba(0, 0, 0, 0.035);
-  --surface-hover: rgba(0, 0, 0, 0.05);
-  --mark: #fff8b8;
-
-  /* Syntax Theme  */
-  --astro-code-foreground: rgba(0, 0, 0, 0.85);
-  --astro-code-background: rgba(0, 0, 0, 0.025);
-  --astro-code-token-constant: rgba(0, 0, 0, 0.85);
-  --astro-code-token-string: rgba(0, 0, 0, 0.85);
-  --astro-code-token-comment: rgba(0, 0, 0, 0.35);
-  --astro-code-token-keyword: rgba(0, 0, 0, 0.5);
-  --astro-code-token-parameter: rgba(0, 0, 0, 0.85);
-  --astro-code-token-function: rgba(0, 0, 0, 0.85);
-  --astro-code-token-string-expression: rgba(0, 0, 0, 0.55);
-  --astro-code-token-punctuation: rgba(0, 0, 0, 0.55);
-  --astro-code-token-link: rgba(0, 0, 0, 0.55);
+  --surface: #ffffff;
+  --surface-border: #e4e7ec;
+  --surface-muted: #f1f3f6;
+  --surface-hover: #eef1f4;
+  --header-bg: rgba(255, 255, 255, 0.88);
+  --accent: #ffa116;
+  --accent-strong: #e88900;
+  --accent-soft: #fff4e5;
+  --tag-bg: #f1f3f6;
+  --tag-text: #5c6470;
+  --text-primary: #1f2328;
+  --text-secondary: #5c6470;
+  --text-tertiary: #8b929c;
+  --border: #e4e7ec;
+  --border-strong: #d4d9e0;
+  --selection: rgba(255, 161, 22, 0.22);
+  --code-bg: #f1f3f6;
+  --mark: #fff0c2;
+  --stat-bg: #f6f7f9;
+  --green: #2f9e6c;
+  --surface-elevated: #ffffff;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.03), 0 12px 32px rgba(16, 24, 40, 0.06);
+  --shadow-card-hover: 0 2px 4px rgba(16, 24, 40, 0.04), 0 18px 40px rgba(16, 24, 40, 0.1);
+  --heat-0: #eef0f3;
+  --heat-1: #cfe0fa;
+  --heat-2: #9cc0f5;
+  --heat-3: #5b97ee;
+  --heat-4: #2f7bf6;
 }
 
-/* Dark Mode (Explicit) —— 深灰底 + 柔白字，不使用纯黑纯白 */
+/* Dark Mode (Explicit) —— LeetCode 深灰 */
 html.dark {
-  --page-bg: #121212; /* 全局页面底色 */
-  --sheet: #1a1a1a;   /* 文章阅读面板底色（略亮于页面） */
-  --header-bg: rgba(26, 26, 26, 0.72); /* 悬浮玻璃头部底色 */
-  --accent: #a294f0;  /* 紫色强调（暗色下提亮） */
-  --tag-bg: rgba(140, 120, 255, 0.14);
-  --tag-text: #b3a6ff;
+  --page-bg: #1a1a1a;
   --bg: #1a1a1a;
-  --text-primary: rgba(255, 255, 255, 0.82);
-  --text-secondary: rgba(255, 255, 255, 0.55);
-  --text-tertiary: rgba(255, 255, 255, 0.32);
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --selection: rgba(255, 255, 255, 0.1);
-  --code-bg: rgba(255, 255, 255, 0.055);
-  --surface-hover: rgba(255, 255, 255, 0.08);
-  --mark: #4d5438;
-
-  /* Card Surfaces */
-  --surface: #1a1a1a;
+  --sheet: #232323;
+  --surface: #262626;
   --surface-border: rgba(255, 255, 255, 0.09);
-  --surface-muted: rgba(255, 255, 255, 0.05);
-
-  /* Syntax Theme —— 暗色专用彩色高亮（One Dark 风格） */
-  --astro-code-foreground: #abb2bf;
-  --astro-code-background: #0d0d0d;
-  --astro-code-token-constant: #d19a66;
-  --astro-code-token-string: #98c379;
-  --astro-code-token-comment: #5c6370;
-  --astro-code-token-keyword: #c678dd;
-  --astro-code-token-parameter: #c9d1d9;
-  --astro-code-token-function: #61afef;
-  --astro-code-token-string-expression: #98c379;
-  --astro-code-token-punctuation: #abb2bf;
-  --astro-code-token-link: #61afef;
+  --surface-muted: #2e2e2e;
+  --surface-hover: #343434;
+  --header-bg: rgba(26, 26, 26, 0.88);
+  --accent: #ffa116;
+  --accent-strong: #ffb23e;
+  --accent-soft: rgba(255, 161, 22, 0.14);
+  --tag-bg: rgba(255, 255, 255, 0.07);
+  --tag-text: #c7ccd4;
+  --text-primary: rgba(255, 255, 255, 0.86);
+  --text-secondary: rgba(255, 255, 255, 0.58);
+  --text-tertiary: rgba(255, 255, 255, 0.38);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --selection: rgba(255, 161, 22, 0.25);
+  --code-bg: #2a2a2a;
+  --mark: #4d4320;
+  --stat-bg: #2d2d2d;
+  --green: #46c08a;
+  --surface-elevated: #2d2d2d;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 8px 28px rgba(0, 0, 0, 0.45);
+  --heat-0: #2f2f2f;
+  --heat-1: #1e3a5f;
+  --heat-2: #2b5c9e;
+  --heat-3: #3b7dd8;
+  --heat-4: #5b9cf5;
 }
 
 html {
@@ -147,7 +160,6 @@ html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
   overscroll-behavior-y: contain;
-  /* 头部胶囊用 100vw 出血到视口，clip 掉滚动条宽度造成的横向溢出（clip 不会破坏 sticky） */
   overflow-x: clip;
   -webkit-overflow-scrolling: touch;
   -webkit-tap-highlight-color: transparent;
@@ -158,7 +170,7 @@ body {
   font-family: var(--sans);
   font-feature-settings: 'ss03' 1, 'kern' 1;
   font-size: var(--font-size-m);
-  line-height: 1.8;
+  line-height: 1.7;
   color: var(--text-primary);
   min-height: 100vh;
   display: flex;

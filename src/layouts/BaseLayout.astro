@@ -4,9 +4,9 @@ import { ClientRouter } from 'astro:transitions'
 import ThemeManager from '@/components/ui/ThemeManager.astro'
 import TransitionWrapper from '@/components/layout/TransitionWrapper.astro'
 import type { LayoutProps } from '@/types'
-import StellarShell from '@/components/stellar/StellarShell.astro'
+import SiteShell from '@/components/site/SiteShell.astro'
 import '@/styles/global.css'
-import '@/styles/stellar.css'
+import '@/styles/site.css'
 
 type Props = LayoutProps
 
@@ -21,19 +21,19 @@ const fadeAnimation = themeConfig.general.fadeAnimation
     {fadeAnimation && <ClientRouter />}
     <slot name="head" />
   </head>
-  <body class="stellar-site" data-page-type={type} data-centered={themeConfig.general.centeredLayout}>
+  <body class="site" data-page-type={type}>
     {
       fadeAnimation ? (
         <TransitionWrapper type={type} class="layout-wrapper">
-          <StellarShell>
+          <SiteShell>
             <slot />
-          </StellarShell>
+          </SiteShell>
         </TransitionWrapper>
       ) : (
         <div class="layout-wrapper">
-          <StellarShell>
+          <SiteShell>
             <slot />
-          </StellarShell>
+          </SiteShell>
         </div>
       )
     }
@@ -59,6 +59,7 @@ const fadeAnimation = themeConfig.general.fadeAnimation
     display: flex;
     flex-direction: column;
     flex: 1;
-    min-height: 0;
+    min-height: 100vh;
+    width: 100%;
   }
 </style>

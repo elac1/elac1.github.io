@@ -15,11 +15,11 @@ export const themeConfig: ThemeConfig = {
 
   // GENERAL SETTINGS ////////////////////////////////////////////////////////////////////////////////////
   general: {
-    defaultTheme: 'dark',
+    defaultTheme: 'light',
     starDensity: 150,
     starBrightness: 0.75,
-    contentWidth: '56rem', // 与 --layout-max 保持一致：Header / 列表页 / 文章容器
-    centeredLayout: true,
+    contentWidth: '70rem', // 与 --layout-max 保持一致：Header / 列表页 / 文章容器
+    centeredLayout: false,
     themeToggle: true,
     postListDottedDivider: false,
     footer: true,

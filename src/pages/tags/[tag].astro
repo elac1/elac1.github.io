@@ -25,19 +25,21 @@ const filteredPosts = allPosts.filter((p) => (p.data.tags || []).includes(tag))
 
 <IndexLayout title={`#${tag} - ${themeConfig.site.title}`} description={`标签 ${tag} 下的文章`}>
   <header class="page-header">
-    <h1 class="page-title">#{tag}</h1>
-    <p class="page-count">共 {filteredPosts.length} 篇</p>
-    <a class="back-link" href="/tags/">← 所有标签</a>
+    <div>
+      <h1 class="page-title">#{tag}</h1>
+    </div>
+    <div class="tag-head-right">
+      <p class="page-count">共 {filteredPosts.length} 篇</p>
+      <a class="back-link" href="/tags/">← 所有标签</a>
+    </div>
   </header>
   {
     filteredPosts.length > 0 ? (
-      <section class="panel">
-        <div class="panel-list">
-          {filteredPosts.map((post) => (
-            <PostCard post={post} variant="list" thumb />
-          ))}
-        </div>
-      </section>
+      <div class="post-grid">
+        {filteredPosts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
     ) : (
       <p class="page-empty">这个标签下还没有文章。</p>
     )
@@ -45,8 +47,13 @@ const filteredPosts = allPosts.filter((p) => (p.data.tags || []).includes(tag))
 </IndexLayout>
 
 <style>
+  .tag-head-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
   .back-link {
-    margin-left: auto;
     color: var(--text-tertiary);
     font-size: 0.8125rem;
     text-decoration: none;

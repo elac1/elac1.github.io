@@ -12,16 +12,15 @@ const posts = allPosts.filter((p) => p.data.category === '学习笔记')
   <header class="page-header stack">
     <h1 class="page-title">学习笔记</h1>
     <p class="page-desc">工具怎么装怎么用、概念怎么理解、遇到坑怎么绕过去。内容比较碎，但都是实际操作过的。</p>
+    <p class="page-count">共 {posts.length} 篇</p>
   </header>
   {
     posts.length > 0 ? (
-      <section class="panel">
-        <div class="panel-list">
-          {posts.map((post) => (
-            <PostCard post={post} variant="list" thumb />
-          ))}
-        </div>
-      </section>
+      <div class="post-grid">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
     ) : (
       <p class="page-empty">学习笔记栏目暂无内容。</p>
     )

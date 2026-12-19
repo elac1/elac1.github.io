@@ -79,7 +79,7 @@ const items = toc.map((item) => ({
     }
 
     function adjustPosition() {
-      if (!state.container || !centeredLayout || !state.hasContent) {
+      if (!state.container || !state.hasContent) {
         if (state.container) state.container.style.display = 'none'
         return
       }

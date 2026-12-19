@@ -12,8 +12,6 @@ category: 学习笔记
 featured: false
 ---
 
-![ROS 2 与 Docker：通过容器为 Ubuntu 24.04 主机提供 ROS 2 Humble 运行环境](/images/covers/unified/docker-ubuntu-ros2.webp)
-
 ## 一、需求背景：为什么需要 Docker？
 
 在实际软件开发和机器人开发过程中，经常会遇到不同项目对操作系统、软件版本和运行依赖有不同要求的情况。

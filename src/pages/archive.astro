@@ -15,21 +15,26 @@ for (const post of posts) {
 const years = [...postsByYear.keys()].sort((a, b) => b - a)
 ---
 
-<IndexLayout title={`归档 - ${themeConfig.site.title}`} description="所有文章按时间归档">
+<IndexLayout title={`文章 - ${themeConfig.site.title}`} description="所有文章按时间归档">
   <header class="page-header">
-    <h1 class="page-title">归档</h1>
+    <div>
+      <h1 class="page-title">全部文章</h1>
+    </div>
     <p class="page-count">共 {posts.length} 篇</p>
   </header>
 
   {
     years.map((year) => (
-      <section class="panel">
-        <h2 class="group-title">
-          {year} 年 · {postsByYear.get(year)!.length} 篇
-        </h2>
-        <div class="panel-list">
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="section-heading">
+            {year} 年
+            <span class="section-meta">{postsByYear.get(year)!.length} 篇</span>
+          </h2>
+        </div>
+        <div class="post-grid">
           {postsByYear.get(year)!.map((post) => (
-            <PostCard post={post} variant="list" thumb />
+            <PostCard post={post} />
           ))}
         </div>
       </section>

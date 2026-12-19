@@ -17,7 +17,8 @@ import Comments from '@/components/widgets/Comments.astro'
 
 import { themeConfig } from '@/config'
 
-const { title, pubDate, readingTime, toc = [], contentFeatures = {} } = Astro.props as PostLayoutProps
+const { title, pubDate, description, image, cover, category, tags = [], readingTime, toc = [], contentFeatures = {} } = Astro.props as PostLayoutProps
+const coverSrc = cover || image
 
 const postSlug = Astro.url.pathname.split('/').filter(Boolean).pop() || ''
 const ogImage = `/open-graph/${postSlug}.png`
@@ -28,11 +29,11 @@ const shouldRenderImageViewer = themeConfig.post.imageViewer && contentFeatures.
 const shouldRenderLinkCard = themeConfig.post.linkCard && contentFeatures.hasLinkCard
 ---
 
-<BaseLayout title={`${title} · ${themeConfig.site.title}`} description={themeConfig.site.description} type="post">
+<BaseLayout title={`${title} · ${themeConfig.site.title}`} description={description || themeConfig.site.description} type="post">
   <BaseHead
     title={`${title} · ${themeConfig.site.title}`}
-    description={themeConfig.site.description}
-    ogImage={ogImage}
+    description={description || themeConfig.site.description}
+    ogImage={coverSrc || ogImage}
     slot="head"
   />
   <div class="post-container">
@@ -40,6 +41,16 @@ const shouldRenderLinkCard = themeConfig.post.linkCard && contentFeatures.hasLin
       <div class="prose">
         {shouldRenderToc && <TableOfContents toc={toc} />}
         <div class="title">
+          {
+            (category || tags.length > 0) && (
+              <div class="post-kicker">
+                {category && <span class="post-category">{category}</span>}
+                {tags.slice(0, 3).map((tag) => (
+                  <span class="post-tag">#{tag}</span>
+                ))}
+              </div>
+            )
+          }
           <h1 data-pagefind-meta="title">{title}</h1>
           <div class="date">
             <FormattedDate date={pubDate} context="post" />
@@ -53,6 +64,13 @@ const shouldRenderLinkCard = themeConfig.post.linkCard && contentFeatures.hasLin
             }
           </div>
         </div>
+        {
+          coverSrc && (
+            <figure class="post-cover">
+              <img src={coverSrc} alt="" width="1600" height="900" loading="eager" fetchpriority="high" />
+            </figure>
+          )
+        }
         <article class="content" data-pagefind-body>
           <slot />
         </article>

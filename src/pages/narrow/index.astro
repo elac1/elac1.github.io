@@ -12,16 +12,15 @@ const posts = allPosts.filter((p) => p.data.category === '垂直领域研究')
   <header class="page-header stack">
     <h1 class="page-title">ROS 机器人</h1>
     <p class="page-desc">从建图导航到部署调参，记录从零搭建到跑通的完整过程——参数选择、踩坑总结、效果分析。</p>
+    <p class="page-count">共 {posts.length} 篇</p>
   </header>
   {
     posts.length > 0 ? (
-      <section class="panel">
-        <div class="panel-list">
-          {posts.map((post) => (
-            <PostCard post={post} variant="list" thumb />
-          ))}
-        </div>
-      </section>
+      <div class="post-grid">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
     ) : (
       <p class="page-empty">ROS 机器人栏目暂无内容。</p>
     )

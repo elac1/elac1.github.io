@@ -3,23 +3,33 @@ import IndexLayout from '@/layouts/IndexLayout.astro'
 import { projects } from '@/data/projects'
 import { themeConfig } from '@/config'
 import HomeProjectCard from '@/components/stellar/HomeProjectCard.astro'
-import '@/styles/home.css'
 ---
 
 <IndexLayout title={`项目 - ${themeConfig.site.title}`} description="做过的项目与实验记录">
-  <h1 class="home-sr-only">项目</h1>
-  <section class="home-list-panel" aria-label="项目列表">
-    <h2 class="home-panel-title">项目 · {projects.length} 个</h2>
-    {
-      projects.length > 0 ? (
-        <div class="home-entry-list home-project-list">
-          {projects.map((project) => (
-            <HomeProjectCard project={project} />
-          ))}
-        </div>
-      ) : (
-        <p class="page-empty">项目还在整理中，后续会陆续放上来。</p>
-      )
-    }
-  </section>
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">项目</h1>
+    </div>
+    <p class="page-count">共 {projects.length} 个</p>
+  </header>
+
+  {
+    projects.length > 0 ? (
+      <div class="project-grid">
+        {projects.map((project) => (
+          <HomeProjectCard project={project} />
+        ))}
+      </div>
+    ) : (
+      <p class="page-empty">项目还在整理中，后续会陆续放上来。</p>
+    )
+  }
 </IndexLayout>
+
+<style>
+  .project-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+</style>

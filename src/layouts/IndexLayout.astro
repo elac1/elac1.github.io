@@ -7,5 +7,5 @@ const { title, description } = Astro.props
 
 <BaseLayout title={title} description={description} type="page">
   <BaseHead title={title} description={description} slot="head" />
-  <main class="page-content" id="main-content"><slot /></main>
+  <main class="page-content wrap" id="main-content"><slot /></main>
 </BaseLayout>

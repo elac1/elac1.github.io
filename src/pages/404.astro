@@ -3,11 +3,89 @@ import { themeConfig } from '@/config'
 import IndexLayout from '@/layouts/IndexLayout.astro'
 ---
 
-<IndexLayout title={`404 - ${themeConfig.site.title}`} description="Not Found">
-  <style>
-    .error-container {
-      color: var(--text-secondary);
-    }
-  </style>
-  <p class="error-container">Page Not Found…</p>
+<IndexLayout title={`404 - ${themeConfig.site.title}`} description="页面不存在">
+  <header class="page-header stack">
+    <h1 class="page-title">404</h1>
+    <p class="page-desc">这个页面似乎走丢了，可能已被移动或删除。</p>
+  </header>
+
+  <section class="panel not-found">
+    <div class="not-found-code" aria-hidden="true">404</div>
+    <p>你可以回到首页，或者去文章列表里找找看。</p>
+    <div class="not-found-actions">
+      <a class="btn-primary" href="/">回到首页</a>
+      <a class="btn-ghost" href="/archive/">浏览全部文章</a>
+    </div>
+  </section>
 </IndexLayout>
+
+<style>
+  .not-found {
+    padding: 2.2rem 1.5rem 2rem;
+    text-align: center;
+  }
+  .not-found-code {
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-strong) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 8vw, 4.8rem);
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+  .not-found p {
+    margin: 0.6rem 0 1.4rem;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+  .not-found-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn-primary,
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 0.18s ease-out,
+      border-color 0.18s ease-out,
+      color 0.18s ease-out;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #1f2328;
+  }
+  .btn-primary:hover {
+    background: var(--accent-strong);
+    color: #fff;
+  }
+  .btn-ghost {
+    border: 1px solid var(--border);
+    background: var(--sheet);
+    color: var(--text-secondary);
+  }
+  .btn-ghost:hover {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+  html.dark .btn-primary {
+    color: #1a1a1a;
+  }
+  html.dark .btn-primary:hover {
+    color: #1a1a1a;
+  }
+</style>
