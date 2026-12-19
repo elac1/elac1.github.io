@@ -154,6 +154,23 @@ const draft = isDraftPost(post)
     letter-spacing: 0.02em;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity 0.2s ease-out,
+      transform 0.2s ease-out;
+    pointer-events: none;
+  }
+  .post-card:hover .post-date,
+  .post-card:focus-within .post-date {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (hover: none) {
+    .post-date {
+      opacity: 1;
+      transform: none;
+    }
   }
   .post-date :global(time) {
     min-width: 0 !important;
