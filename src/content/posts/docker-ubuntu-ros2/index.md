@@ -2,7 +2,7 @@
 title: 'Docker 工具介绍与工程实践：在 Ubuntu 24.04 中运行 Ubuntu 22.04'
 pubDate: '2026-11-07'
 description: '在 Ubuntu 24.04 主机上，用 Docker 创建 Ubuntu 22.04 容器，安装 ROS 2 Humble，并通过 Talker 与 Listener 验证节点通信。'
-cover: '/images/covers/docker-ubuntu-ros2.webp'
+cover: '/images/covers/unified/docker-ubuntu-ros2.webp'
 tags:
   - Docker
   - Ubuntu
@@ -12,7 +12,7 @@ category: 学习笔记
 featured: false
 ---
 
-![ROS 2 与 Docker：通过容器为 Ubuntu 24.04 主机提供 ROS 2 Humble 运行环境](/images/covers/docker-ubuntu-ros2.webp)
+![ROS 2 与 Docker：通过容器为 Ubuntu 24.04 主机提供 ROS 2 Humble 运行环境](/images/covers/unified/docker-ubuntu-ros2.webp)
 
 ## 一、需求背景：为什么需要 Docker？
 

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC',sans-serif">
+  <defs>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#d5dbe3"/>
+    </pattern>
+    <radialGradient id="glowO" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffa116" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffa116" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowT" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1f9d8f" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#1f9d8f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a94a6"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ffa116"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f9d8f"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f5f6f8"/>
+  <rect width="1600" height="900" fill="url(#dots)" opacity="0.75"/>
+  <circle cx="1430" cy="120" r="430" fill="url(#glowO)"/>
+  <circle cx="120" cy="840" r="380" fill="url(#glowT)"/>
+
+  <g transform="translate(100 72)">
+    <text x="0" y="0" font-size="40" font-weight="800" fill="#0f172a" letter-spacing="-1">elac.</text>
+    <text x="122" y="-4" font-size="20" fill="#8a94a6" letter-spacing="1">ROS · 机器人 · 记录</text>
+  </g>
+
+  <g><rect x="100" y="150" width="192" height="52" rx="26" fill="#e6f6f3" stroke="#b7e1da" stroke-width="2"/><text x="196" y="186" text-anchor="middle" font-size="24" font-weight="700" fill="#0f5e54">垂直领域研究</text></g><text x="100" y="330" font-size="78" font-weight="800" fill="#0f172a" letter-spacing="-1">Gazebo 僵尸进程</text><text x="100" y="402" font-size="29" fill="#5b667a">残留 gzserver 的两种破坏方式与排查方法</text><g font-size="24" font-weight="600" fill="#344054"><g transform="translate(100 470)"><rect width="124" height="50" rx="14" fill="#e9edf2"/><text x="62" y="33" text-anchor="middle">Gazebo</text></g><g transform="translate(236 470)"><rect width="96" height="50" rx="14" fill="#e9edf2"/><text x="48" y="33" text-anchor="middle">仿真</text></g><g transform="translate(344 470)"><rect width="96" height="50" rx="14" fill="#e9edf2"/><text x="48" y="33" text-anchor="middle">ROS2</text></g><g transform="translate(452 470)"><rect width="96" height="50" rx="14" fill="#e9edf2"/><text x="48" y="33" text-anchor="middle">调试</text></g></g><rect x="900" y="150" width="600" height="560" rx="24" fill="#0f172a"/><rect x="900" y="150" width="600" height="54" rx="24" fill="#182640"/><rect x="900" y="178" width="600" height="26" fill="#182640"/><circle cx="936" cy="177" r="8" fill="#ffa116"/><circle cx="962" cy="177" r="8" fill="#1f9d8f"/><circle cx="988" cy="177" r="8" fill="#3a4b66"/><text x="1018" y="184" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" fill="#8a94a6">bash · gazebo</text><rect x="900" y="150" width="600" height="560" rx="24" fill="none" stroke="#24344d" stroke-width="2"/><rect x="1340" y="228" width="130" height="54" rx="16" fill="#ffa116"/><text x="1405" y="264" text-anchor="middle" font-size="25" font-weight="800" fill="#1c1305" font-family="ui-monospace,Menlo,Consolas,monospace">11345</text><text x="940" y="260" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="21" fill="#e7e7ec"><tspan fill="#ffa116">$</tspan> ros2 topic list</text><text x="940" y="302" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="18" fill="#7f8ea8"># 场景 A：新 gzserver 静默退出，话题全空</text><text x="940" y="344" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="18" fill="#7f8ea8"># 场景 B：旧进程继续发 /clock，TF 打架</text><text x="940" y="398" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="21" fill="#e7e7ec"><tspan fill="#ffa116">$</tspan> ss -ltnp | grep 11345</text><text x="940" y="440" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="21" fill="#8ecbff">:11345  gzserver  pid=4821</text><text x="940" y="500" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="21" fill="#e7e7ec"><tspan fill="#ffa116">$</tspan> pkill -9 gzserver</text><text x="940" y="542" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="21" fill="#e7e7ec"><tspan fill="#ffa116">$</tspan> pkill -9 gzclient</text><text x="940" y="602" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="21" fill="#e7e7ec"><tspan fill="#ffa116">$</tspan> ros2 topic list</text><text x="940" y="644" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="18" fill="#7f8ea8"># 清掉残留后，话题恢复正常</text><text x="1200" y="756" text-anchor="middle" font-size="20" fill="#7a8699">残留进程占住端口，也和新实例抢 /clock</text>
+
+  <text x="1500" y="848" text-anchor="end" font-size="22" fill="#8a94a6">2026.10.07</text>
+</svg>

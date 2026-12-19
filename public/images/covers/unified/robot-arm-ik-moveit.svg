@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC',sans-serif">
+  <defs>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#d5dbe3"/>
+    </pattern>
+    <radialGradient id="glowO" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffa116" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffa116" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowT" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1f9d8f" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#1f9d8f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a94a6"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ffa116"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f9d8f"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f5f6f8"/>
+  <rect width="1600" height="900" fill="url(#dots)" opacity="0.75"/>
+  <circle cx="1430" cy="120" r="430" fill="url(#glowO)"/>
+  <circle cx="120" cy="840" r="380" fill="url(#glowT)"/>
+
+  <g transform="translate(100 72)">
+    <text x="0" y="0" font-size="40" font-weight="800" fill="#0f172a" letter-spacing="-1">elac.</text>
+    <text x="122" y="-4" font-size="20" fill="#8a94a6" letter-spacing="1">ROS · 机器人 · 记录</text>
+  </g>
+
+  <g><rect x="850" y="150" width="144" height="52" rx="26" fill="#fff3e0" stroke="#ffd9a8" stroke-width="2"/><text x="922" y="186" text-anchor="middle" font-size="24" font-weight="700" fill="#c77700">学习笔记</text></g><text x="850" y="330" font-size="62" font-weight="800" fill="#0f172a" letter-spacing="-1">告诉机械臂杯子在哪</text><text x="850" y="402" font-size="62" font-weight="800" fill="#0f172a" letter-spacing="-1">为什么它还是不会抓？</text><text x="850" y="466" font-size="27" fill="#5b667a">从 IK 到 MoveIt：一次抓取要解决哪些问题</text><g font-size="24" font-weight="600" fill="#344054"><g transform="translate(850 530)"><rect width="112" height="50" rx="14" fill="#e9edf2"/><text x="56" y="33" text-anchor="middle">机械臂</text></g><g transform="translate(974 530)"><rect width="102" height="50" rx="14" fill="#e9edf2"/><text x="51" y="33" text-anchor="middle">ROS 2</text></g><g transform="translate(1088 530)"><rect width="124" height="50" rx="14" fill="#e9edf2"/><text x="62" y="33" text-anchor="middle">MoveIt</text></g><g transform="translate(1224 530)"><rect width="112" height="50" rx="14" fill="#e9edf2"/><text x="56" y="33" text-anchor="middle">运动学</text></g><g transform="translate(1348 530)"><rect width="136" height="50" rx="14" fill="#e9edf2"/><text x="68" y="33" text-anchor="middle">运动规划</text></g></g><line x1="80" y1="790" x2="820" y2="790" stroke="#dbe1e9" stroke-width="4"/><rect x="200" y="762" width="150" height="28" rx="10" fill="#1e3a5f"/><g fill="none" stroke-linecap="round"><path d="M275 732 L470 330" stroke="#1e3a5f" stroke-width="28"/><path d="M470 330 L650 500" stroke="#1e3a5f" stroke-width="22"/><path d="M650 500 L720 590" stroke="#1e3a5f" stroke-width="14"/></g><circle cx="275" cy="732" r="24" fill="#1f9d8f" stroke="#ffffff" stroke-width="5"/><circle cx="470" cy="330" r="19" fill="#ffa116" stroke="#ffffff" stroke-width="5"/><circle cx="650" cy="500" r="16" fill="#1f9d8f" stroke="#ffffff" stroke-width="4"/><g fill="none" stroke="#1e3a5f" stroke-width="8" stroke-linecap="round"><path d="M712 600 L702 658"/><path d="M740 596 L752 654"/></g><g><ellipse cx="770" cy="715" rx="28" ry="9" fill="#ffcf8a"/><path d="M742 715 h56 l-7 63 a9 9 0 0 1 -9 8 h-24 a9 9 0 0 1 -9 -8 z" fill="#ffa116"/><path d="M798 730 q28 10 0 34" fill="none" stroke="#ffa116" stroke-width="7"/></g><text x="770" y="684" text-anchor="middle" font-size="15" fill="#8a94a6" font-family="ui-monospace,Menlo,Consolas,monospace">target pose</text>
+
+  <text x="1500" y="848" text-anchor="end" font-size="22" fill="#8a94a6">2026.12.13</text>
+</svg>

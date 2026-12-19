@@ -2,7 +2,7 @@
 title: 'VLA 的发展与能力演进：从 RT-1 到 π 系列与 Helix'
 pubDate: '2026-11-15'
 description: '一次 VLA 分享的简短复盘：RT-1 学动作，RT-2 引入图文知识，π 系列探索泛化与技能组合，Helix 协调理解和控制。附配套演示。'
-cover: '/images/vla-evolution/cover.webp'
+cover: '/images/covers/unified/vla-evolution.webp'
 tags:
   - VLA
   - 具身智能

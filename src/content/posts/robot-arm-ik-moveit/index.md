@@ -10,7 +10,7 @@ tags:
   - 运动规划
 category: 学习笔记
 featured: false
-cover: '/images/covers/robot-arm-ik-moveit.webp'
+cover: '/images/covers/unified/robot-arm-ik-moveit.webp'
 ---
 
 桌上有一个杯子，你想让机械臂把它拿起来。

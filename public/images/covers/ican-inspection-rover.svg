@@ -1,0 +1,343 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8dfe8"/>
+      <stop offset="1" stop-color="#a6b2c1"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4cdc"/>
+      <stop offset="0.55" stop-color="#3d3fc8"/>
+      <stop offset="1" stop-color="#2f31ac"/>
+    </linearGradient>
+    <linearGradient id="rimTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#48c4f2"/>
+      <stop offset="1" stop-color="#1f8fd0"/>
+    </linearGradient>
+    <linearGradient id="bodyFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4ed3e2"/>
+      <stop offset="0.6" stop-color="#2ba9bd"/>
+      <stop offset="1" stop-color="#1d8a9e"/>
+    </linearGradient>
+    <linearGradient id="bodyTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dbe7ee"/>
+    </linearGradient>
+    <radialGradient id="lens" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f0ffff"/>
+      <stop offset="0.35" stop-color="#6cf3ec"/>
+      <stop offset="0.75" stop-color="#1b9aac"/>
+      <stop offset="1" stop-color="#0a3f4c"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5cf2e6" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#5cf2e6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOrange" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb020" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffb020" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPad" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e9ff5a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#e9ff5a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tgtOuter" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8ba0c8"/>
+      <stop offset="1" stop-color="#5d6f97"/>
+    </radialGradient>
+    <filter id="blurXL" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="blurM" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blurS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <!-- 仿真背景 -->
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <ellipse cx="820" cy="850" rx="700" ry="150" fill="#6f7d8e" opacity="0.35" filter="url(#blurXL)"/>
+
+  <!-- 场地 -->
+  <g>
+    <!-- 台面侧壁 -->
+    <path d="M120 590 L840 960 L840 994 L120 624 Z" fill="#0d5485"/>
+    <path d="M840 960 L1520 520 L1520 554 L840 994 Z" fill="#0a436e"/>
+    <!-- 台面边框 -->
+    <path d="M800 150 L1520 520 L840 960 L120 590 Z" fill="url(#rimTop)"/>
+    <path d="M800 150 L1520 520 L840 960 L120 590 Z" fill="none" stroke="#9ff0ff" stroke-width="4" opacity="0.75"/>
+    <!-- 内场蓝色地毯 -->
+    <path d="M800 210 L1440 535 L840 905 L200 585 Z" fill="url(#floor)"/>
+    <path d="M800 210 L1440 535 L840 905 L200 585 Z" fill="none" stroke="#0e3d74" stroke-width="10" opacity="0.85"/>
+    <path d="M800 222 L1424 537 L840 891 L216 586 Z" fill="none" stroke="#7bd6ff" stroke-width="3" opacity="0.55"/>
+    <!-- 地毯高光 -->
+    <path d="M800 210 L1100 360 L560 380 L400 480 Z" fill="#ffffff" opacity="0.06"/>
+    <!-- 地面电路纹路 -->
+    <g stroke="#6f8bff" stroke-width="4" fill="none" opacity="0.85" stroke-linecap="round">
+      <path d="M300 640 L420 700 L470 676"/>
+      <path d="M300 640 L260 670 L260 700"/>
+      <path d="M470 690 L520 716 L580 690"/>
+      <path d="M1280 470 L1360 508 L1360 548"/>
+      <path d="M1290 480 L1330 460"/>
+      <circle cx="470" cy="676" r="6" fill="#6f8bff"/>
+      <circle cx="260" cy="700" r="6" fill="#6f8bff"/>
+      <circle cx="580" cy="690" r="6" fill="#6f8bff"/>
+    </g>
+  </g>
+
+  <!-- 地面目标点（部分透过窗口可见） -->
+  <!-- 1 号目标 -->
+  <g transform="translate(1040 505) rotate(-14)">
+    <ellipse rx="84" ry="37" fill="#1f2a63" opacity="0.45"/>
+    <ellipse rx="80" ry="34" fill="url(#tgtOuter)"/>
+    <ellipse rx="58" ry="24" fill="#f2e524"/>
+    <ellipse rx="34" ry="14" fill="#22c15a"/>
+    <text x="0" y="5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" fill="#0c5f2d">1</text>
+  </g>
+  <!-- 2 号目标 -->
+  <g transform="translate(820 700) rotate(-14)">
+    <ellipse rx="88" ry="37" fill="#1f2a63" opacity="0.45"/>
+    <ellipse rx="84" ry="34" fill="url(#tgtOuter)"/>
+    <ellipse rx="60" ry="24" fill="#f2e524"/>
+    <ellipse rx="35" ry="14" fill="#22c15a"/>
+    <text x="0" y="5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" fill="#0c5f2d">2</text>
+  </g>
+  <!-- 3 号目标 -->
+  <g transform="translate(1080 700) rotate(-14)">
+    <ellipse rx="84" ry="35" fill="#1f2a63" opacity="0.45"/>
+    <ellipse rx="80" ry="32" fill="url(#tgtOuter)"/>
+    <ellipse rx="57" ry="22" fill="#f2e524"/>
+    <ellipse rx="33" ry="13" fill="#22c15a"/>
+    <text x="0" y="5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" fill="#0c5f2d">3</text>
+  </g>
+  <!-- 4 号目标 -->
+  <g transform="translate(1200 615) rotate(-14)">
+    <ellipse rx="76" ry="31" fill="#1f2a63" opacity="0.45"/>
+    <ellipse rx="72" ry="28" fill="url(#tgtOuter)"/>
+    <ellipse rx="51" ry="20" fill="#f2e524"/>
+    <ellipse rx="30" ry="12" fill="#22c15a"/>
+    <text x="0" y="4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#0c5f2d">4</text>
+  </g>
+
+  <!-- 地面灾情图片卡（坍塌建筑） -->
+  <g transform="translate(945 765) matrix(1 -0.52 0 1 0 0)">
+    <rect x="0" y="0" width="82" height="54" rx="3" fill="#e7e1d6" stroke="#b9b0a0" stroke-width="2"/>
+    <path d="M6 48 L24 28 L38 40 L52 20 L76 48 Z" fill="#7c7468"/>
+    <path d="M18 48 L32 30 L46 48 Z" fill="#a79a86"/>
+    <rect x="56" y="14" width="14" height="20" fill="#8e8172"/>
+  </g>
+  <!-- H 起降点 -->
+  <g transform="translate(1300 548) rotate(-14)">
+    <ellipse rx="46" ry="20" fill="#f4f8fc" stroke="#2f6fd0" stroke-width="3"/>
+    <text x="0" y="8" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="25" fill="#2f6fd0">H</text>
+  </g>
+
+
+  <!-- 窗口 1（远端） -->
+  <g>
+    <g transform="translate(574 572) matrix(1 -0.56 0 1 0 0)">
+      <path d="M0 0 H290 V-250 H0 Z M52 -208 H238 V-42 H52 Z" fill="#15191e" fill-rule="evenodd"/>
+    </g>
+    <g transform="translate(560 560) matrix(1 -0.56 0 1 0 0) scale(1)">
+      <path d="M0 0 H290 V-250 H0 Z M52 -208 H238 V-42 H52 Z" fill="#2c3239" fill-rule="evenodd" stroke="#4d5661" stroke-width="3"/>
+      <rect x="34" y="-278" width="222" height="30" rx="2" fill="#9aa5b0" stroke="#6d7782" stroke-width="2"/>
+      <rect x="84" y="-273" width="122" height="20" rx="2" fill="#c7cfd6" stroke="#8e99a3" stroke-width="1.5"/>
+      <rect x="96" y="-269" width="98" height="12" fill="#b3bcc4"/>
+      <rect x="118" y="-268" width="26" height="10" fill="#8a5a4a"/>
+      <rect x="150" y="-268" width="32" height="10" fill="#6f7f93"/>
+    </g>
+  </g>
+
+  <!-- 窗口 2（近端） -->
+  <g>
+    <g transform="translate(894 704) matrix(1 -0.56 0 1 0 0)">
+      <path d="M0 0 H310 V-270 H0 Z M54 -228 H256 V-44 H54 Z" fill="#15191e" fill-rule="evenodd"/>
+    </g>
+    <g transform="translate(880 690) matrix(1 -0.56 0 1 0 0)">
+      <path d="M0 0 H310 V-270 H0 Z M54 -228 H256 V-44 H54 Z" fill="#2c3239" fill-rule="evenodd" stroke="#4d5661" stroke-width="3"/>
+      <rect x="36" y="-300" width="238" height="32" rx="2" fill="#9aa5b0" stroke="#6d7782" stroke-width="2"/>
+      <rect x="90" y="-295" width="130" height="22" rx="2" fill="#c7cfd6" stroke="#8e99a3" stroke-width="1.5"/>
+      <rect x="104" y="-291" width="102" height="14" fill="#b3bcc4"/>
+      <rect x="126" y="-290" width="28" height="12" fill="#8a5a4a"/>
+      <rect x="160" y="-290" width="34" height="12" fill="#6f7f93"/>
+    </g>
+  </g>
+
+  <!-- 起降区（黄绿色地垫） -->
+  <g>
+    <path d="M385 663 L635 752 L475 877 L225 788 Z" fill="#c9ef32" stroke="#9ccc12" stroke-width="4"/>
+    <path d="M385 663 L635 752 L475 877 L225 788 Z" fill="url(#glowPad)" opacity="0.5"/>
+  </g>
+
+  <!-- ============ 巡检机器人 ============ -->
+  <g>
+    <!-- 地面投影 -->
+    <ellipse cx="440" cy="805" rx="255" ry="58" fill="#0c1020" opacity="0.38" filter="url(#blurM)"/>
+
+    <!-- 后侧旋翼臂 -->
+    <g>
+      <path d="M452 610 L356 528" stroke="#161b22" stroke-width="14" stroke-linecap="round"/>
+      <path d="M462 606 L596 500" stroke="#161b22" stroke-width="14" stroke-linecap="round"/>
+      <g transform="translate(356 528)">
+        <ellipse rx="62" ry="17" fill="#14181e"/>
+        <ellipse rx="62" ry="17" fill="none" stroke="#4b5560" stroke-width="2" opacity="0.8"/>
+        <ellipse rx="40" ry="10" fill="none" stroke="#5a646f" stroke-width="1.5" opacity="0.5"/>
+        <ellipse rx="15" ry="6" fill="#2b333c"/>
+      </g>
+      <g transform="translate(596 500)">
+        <ellipse rx="62" ry="17" fill="#14181e"/>
+        <ellipse rx="62" ry="17" fill="none" stroke="#4b5560" stroke-width="2" opacity="0.8"/>
+        <ellipse rx="40" ry="10" fill="none" stroke="#5a646f" stroke-width="1.5" opacity="0.5"/>
+        <ellipse rx="15" ry="6" fill="#2b333c"/>
+      </g>
+    </g>
+
+    <!-- 车轮 -->
+    <g>
+      <ellipse cx="390" cy="770" rx="62" ry="14" fill="#141a22" opacity="0.45"/>
+      <ellipse cx="610" cy="752" rx="58" ry="13" fill="#141a22" opacity="0.45"/>
+      <ellipse cx="325" cy="824" rx="64" ry="14" fill="#141a22" opacity="0.5"/>
+      <ellipse cx="547" cy="824" rx="64" ry="14" fill="#141a22" opacity="0.5"/>
+      <!-- 左后轮 -->
+      <g transform="translate(390 720) scale(0.86)">
+        <circle r="56" fill="#11161c"/>
+        <circle r="56" fill="none" stroke="#2e3843" stroke-width="7"/>
+        <g fill="#3a4653">
+          <rect x="-7" y="-46" width="14" height="23" rx="6" transform="rotate(0)"/>
+          <rect x="-7" y="-46" width="14" height="23" rx="6" transform="rotate(45)"/>
+          <rect x="-7" y="-46" width="14" height="23" rx="6" transform="rotate(90)"/>
+          <rect x="-7" y="-46" width="14" height="23" rx="6" transform="rotate(135)"/>
+          <rect x="-7" y="-46" width="14" height="23" rx="6" transform="rotate(180)"/>
+          <rect x="-7" y="-46" width="14" height="23" rx="6" transform="rotate(225)"/>
+          <rect x="-7" y="-46" width="14" height="23" rx="6" transform="rotate(270)"/>
+          <rect x="-7" y="-46" width="14" height="23" rx="6" transform="rotate(315)"/>
+        </g>
+        <circle r="26" fill="#1b232c" stroke="#3d4a58" stroke-width="3"/>
+        <circle r="14" fill="#c2c8ce"/>
+        <circle r="6" fill="#4a5158"/>
+      </g>
+      <!-- 右后轮 -->
+      <g transform="translate(610 706) scale(0.86)">
+        <circle r="56" fill="#11161c"/>
+        <circle r="56" fill="none" stroke="#2e3843" stroke-width="7"/>
+        <g fill="#3a4653">
+          <rect x="-7" y="-46" width="14" height="23" rx="6" transform="rotate(0)"/>
+          <rect x="-7" y="-46" width="14" height="23" rx="6" transform="rotate(45)"/>
+          <rect x="-7" y="-46" width="14" height="23" rx="6" transform="rotate(90)"/>
+          <rect x="-7" y="-46" width="14" height="23" rx="6" transform="rotate(135)"/>
+          <rect x="-7" y="-46" width="14" height="23" rx="6" transform="rotate(180)"/>
+          <rect x="-7" y="-46" width="14" height="23" rx="6" transform="rotate(225)"/>
+          <rect x="-7" y="-46" width="14" height="23" rx="6" transform="rotate(270)"/>
+          <rect x="-7" y="-46" width="14" height="23" rx="6" transform="rotate(315)"/>
+        </g>
+        <circle r="26" fill="#1b232c" stroke="#3d4a58" stroke-width="3"/>
+        <circle r="14" fill="#c2c8ce"/>
+        <circle r="6" fill="#4a5158"/>
+      </g>
+      <!-- 左前轮 -->
+      <g transform="translate(325 768)">
+        <circle r="58" fill="#11161c"/>
+        <circle r="58" fill="none" stroke="#2e3843" stroke-width="7"/>
+        <g fill="#3a4653">
+          <rect x="-7" y="-48" width="14" height="24" rx="6" transform="rotate(0)"/>
+          <rect x="-7" y="-48" width="14" height="24" rx="6" transform="rotate(45)"/>
+          <rect x="-7" y="-48" width="14" height="24" rx="6" transform="rotate(90)"/>
+          <rect x="-7" y="-48" width="14" height="24" rx="6" transform="rotate(135)"/>
+          <rect x="-7" y="-48" width="14" height="24" rx="6" transform="rotate(180)"/>
+          <rect x="-7" y="-48" width="14" height="24" rx="6" transform="rotate(225)"/>
+          <rect x="-7" y="-48" width="14" height="24" rx="6" transform="rotate(270)"/>
+          <rect x="-7" y="-48" width="14" height="24" rx="6" transform="rotate(315)"/>
+        </g>
+        <circle r="27" fill="#1b232c" stroke="#3d4a58" stroke-width="3"/>
+        <circle r="15" fill="#c2c8ce"/>
+        <circle r="6" fill="#4a5158"/>
+      </g>
+      <!-- 右前轮 -->
+      <g transform="translate(547 768)">
+        <circle r="58" fill="#11161c"/>
+        <circle r="58" fill="none" stroke="#2e3843" stroke-width="7"/>
+        <g fill="#3a4653">
+          <rect x="-7" y="-48" width="14" height="24" rx="6" transform="rotate(0)"/>
+          <rect x="-7" y="-48" width="14" height="24" rx="6" transform="rotate(45)"/>
+          <rect x="-7" y="-48" width="14" height="24" rx="6" transform="rotate(90)"/>
+          <rect x="-7" y="-48" width="14" height="24" rx="6" transform="rotate(135)"/>
+          <rect x="-7" y="-48" width="14" height="24" rx="6" transform="rotate(180)"/>
+          <rect x="-7" y="-48" width="14" height="24" rx="6" transform="rotate(225)"/>
+          <rect x="-7" y="-48" width="14" height="24" rx="6" transform="rotate(270)"/>
+          <rect x="-7" y="-48" width="14" height="24" rx="6" transform="rotate(315)"/>
+        </g>
+        <circle r="27" fill="#1b232c" stroke="#3d4a58" stroke-width="3"/>
+        <circle r="15" fill="#c2c8ce"/>
+        <circle r="6" fill="#4a5158"/>
+      </g>
+    </g>
+
+    <!-- 车身 -->
+    <path d="M560 640 L625 600 V700 L560 752 Z" fill="#177e91"/>
+    <path d="M310 640 H560 L625 600 H375 Z" fill="url(#bodyTop)"/>
+    <path d="M326 640 H560 V752 H326 Q310 752 310 736 V656 Q310 640 326 640 Z" fill="url(#bodyFront)"/>
+    <path d="M310 656 Q310 640 326 640 H560" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.55"/>
+    <path d="M560 640 V752" stroke="#0f5b68" stroke-width="3" opacity="0.6"/>
+    <!-- 侧面装饰 -->
+    <path d="M572 652 L612 628 V670 L572 694 Z" fill="#0f2a33" opacity="0.75"/>
+    <circle cx="588" cy="660" r="4" fill="#7ef3e8"/>
+    <circle cx="600" cy="652" r="4" fill="#ffb020"/>
+    <!-- 前保险杠 -->
+    <path d="M326 734 H560 V752 H326 Q310 752 310 736 V736 Q310 734 326 734 Z" fill="#1a2028"/>
+    <rect x="500" y="739" width="22" height="8" rx="3" fill="#ffb020"/>
+    <rect x="530" y="739" width="22" height="8" rx="3" fill="#ffb020"/>
+    <!-- 相机模组 -->
+    <g>
+      <rect x="378" y="674" width="118" height="54" rx="14" fill="#121921"/>
+      <rect x="378" y="674" width="118" height="54" rx="14" fill="none" stroke="#3c4a58" stroke-width="2.5"/>
+      <circle cx="416" cy="701" r="21" fill="#0c1219"/>
+      <circle cx="416" cy="701" r="17" fill="url(#lens)"/>
+      <circle cx="416" cy="701" r="17" fill="none" stroke="#5cf2e6" stroke-width="1.8" opacity="0.75"/>
+      <circle cx="416" cy="701" r="5" fill="#f2ffff" opacity="0.85"/>
+      <circle cx="468" cy="690" r="6" fill="#1c2733" stroke="#40505f" stroke-width="2"/>
+      <circle cx="468" cy="710" r="6" fill="#1c2733" stroke="#40505f" stroke-width="2"/>
+      <circle cx="468" cy="690" r="2.5" fill="#5cf2e6"/>
+      <circle cx="468" cy="710" r="2.5" fill="#5cf2e6"/>
+      <circle cx="416" cy="701" r="40" fill="url(#glowCyan)" opacity="0.55"/>
+    </g>
+    <!-- 车头灯 -->
+    <g>
+      <circle cx="340" cy="700" r="11" fill="#1c1a12" stroke="#4a3d18" stroke-width="2.5"/>
+      <circle cx="340" cy="700" r="6" fill="#ffd23f"/>
+      <circle cx="340" cy="700" r="20" fill="url(#glowOrange)" opacity="0.9"/>
+      <circle cx="530" cy="684" r="8" fill="#10202c" stroke="#3c536b" stroke-width="2.5"/>
+      <circle cx="530" cy="684" r="4" fill="#5cf2e6"/>
+    </g>
+
+    <!-- 顶部白色上盖（飞行机身） -->
+    <g>
+      <path d="M404 611 L548 611 L589 587 L445 587 Z" fill="#f5f8fa" stroke="#c3d0d8" stroke-width="2"/>
+      <path d="M404 611 V623 L548 623 V611 Z" fill="#dfe8ee"/>
+      <path d="M548 611 L589 587 V599 L548 623 Z" fill="#c9d6de"/>
+      <rect x="452" y="596" width="74" height="9" rx="3" fill="#d8e2e8"/>
+    </g>
+
+    <!-- 前侧旋翼臂 -->
+    <g>
+      <path d="M440 606 L214 650" stroke="#161b22" stroke-width="14" stroke-linecap="round"/>
+      <path d="M470 604 L690 642" stroke="#161b22" stroke-width="14" stroke-linecap="round"/>
+      <g transform="translate(214 650) rotate(-6)">
+        <ellipse rx="64" ry="17" fill="#14181e"/>
+        <ellipse rx="64" ry="17" fill="none" stroke="#4b5560" stroke-width="2" opacity="0.8"/>
+        <ellipse rx="42" ry="10" fill="none" stroke="#5a646f" stroke-width="1.5" opacity="0.5"/>
+        <ellipse rx="15" ry="6" fill="#2b333c"/>
+      </g>
+      <g transform="translate(690 642) rotate(4)">
+        <ellipse rx="64" ry="17" fill="#14181e"/>
+        <ellipse rx="64" ry="17" fill="none" stroke="#4b5560" stroke-width="2" opacity="0.8"/>
+        <ellipse rx="42" ry="10" fill="none" stroke="#5a646f" stroke-width="1.5" opacity="0.5"/>
+        <ellipse rx="15" ry="6" fill="#2b333c"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 飘浮粒子 -->
+  <g fill="#ffffff" opacity="0.5">
+    <circle cx="600" cy="300" r="2"/>
+    <circle cx="980" cy="230" r="1.6"/>
+    <circle cx="1300" cy="360" r="2"/>
+    <circle cx="700" cy="520" r="1.5"/>
+    <circle cx="1290" cy="880" r="1.6"/>
+    <circle cx="300" cy="560" r="1.8"/>
+  </g>
+</svg>

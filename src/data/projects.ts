@@ -15,6 +15,6 @@ export const projects: Project[] = [
     description: '独立实现地面自主巡航、灾情图像识别、穿窗飞行、空中灯光提示与返航降落的连续仿真任务。',
     tech: ['ROS 2', 'Gazebo', 'OpenCV', 'Python'],
     href: '/ican-emergency-inspection/',
-    cover: '/images/covers/ican-emergency-inspection.webp'
+    cover: '/images/covers/ican-inspection-rover.webp'
   }
 ]
