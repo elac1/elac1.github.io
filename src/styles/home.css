@@ -244,6 +244,7 @@ html.dark .stat-value .orange {
   white-space: nowrap;
 }
 .heat {
+  position: relative;
   display: grid;
   grid-auto-flow: column;
   grid-template-rows: repeat(7, auto);
@@ -280,6 +281,14 @@ html.dark .stat-value .orange {
 }
 .heat-cell.past {
   opacity: 0.25;
+}
+.heat-cell.eaten {
+  opacity: 0;
+  transform: scale(0.1) rotate(40deg);
+  pointer-events: none;
+  transition:
+    transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s ease-out;
 }
 .heat-cell[data-count]:hover {
   z-index: 2;
@@ -331,6 +340,150 @@ html.dark .stat-value .orange {
 }
 .heat-foot .heat-hint {
   min-width: 0;
+}
+.heat-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.heat-replay {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.heat-replay:hover {
+  color: var(--accent-strong);
+  border-color: var(--accent);
+  background: var(--surface);
+}
+html.dark .heat-replay:hover {
+  color: var(--accent);
+}
+.heat-replay[hidden] {
+  display: none;
+}
+
+/* ---------- 奶蛙吃格子 ---------- */
+.heat-naiwa {
+  --naiwa-h: 38px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  width: calc(var(--naiwa-h) * 22 / 38);
+  height: var(--naiwa-h);
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.25s cubic-bezier(0.45, 0, 0.25, 1),
+    opacity 0.3s ease;
+  will-change: transform;
+}
+.heat-naiwa.is-visible {
+  opacity: 1;
+}
+.naiwa-flip,
+.naiwa-bob {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.naiwa-flip {
+  transform-origin: 50% 50%;
+}
+.heat-naiwa.left .naiwa-flip {
+  transform: scaleX(-1);
+}
+.naiwa-bob {
+  position: relative;
+  transform-origin: 50% 95%;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.16));
+}
+.naiwa-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity 0.06s linear;
+}
+.heat-naiwa .naiwa-walk {
+  opacity: 1;
+}
+.heat-naiwa.eating .naiwa-walk,
+.heat-naiwa.happy .naiwa-walk {
+  opacity: 0;
+}
+.heat-naiwa.eating .naiwa-eat,
+.heat-naiwa.happy .naiwa-happy {
+  opacity: 1;
+}
+.heat-naiwa.walking .naiwa-bob {
+  animation: naiwa-waddle 0.28s ease-in-out infinite alternate;
+}
+.heat-naiwa.eating .naiwa-bob {
+  animation: naiwa-chomp 0.3s ease-out;
+}
+.heat-naiwa.happy .naiwa-bob {
+  animation: naiwa-hop 0.5s ease-in-out 2;
+}
+.heat-crumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: 3.5px;
+  will-change: transform, opacity;
+}
+@keyframes naiwa-waddle {
+  0% {
+    transform: rotate(-5deg) translateY(0) scaleY(0.98);
+  }
+  100% {
+    transform: rotate(5deg) translateY(-2px) scaleY(1.02);
+  }
+}
+@keyframes naiwa-chomp {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.12, 0.9) translateY(1px);
+  }
+  65% {
+    transform: scale(0.98, 1.06) translateY(-2px);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes naiwa-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-7px) scale(1.04, 0.97);
+  }
+  70% {
+    transform: translateY(0) scale(0.98, 1.02);
+  }
 }
 
 .heat-tip {
@@ -418,6 +571,9 @@ html.dark .stat-value .orange {
   }
   .heat-foot {
     flex-wrap: wrap;
+  }
+  .heat-naiwa {
+    --naiwa-h: 32px;
   }
 }
 
