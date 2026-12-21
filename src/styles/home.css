@@ -230,6 +230,7 @@ html.dark .stat-value .orange {
 .heat-wrap {
   padding: 2px 2px 0;
   overflow-x: auto;
+  overflow-y: hidden;
 }
 .heat-months {
   display: grid;
@@ -251,6 +252,8 @@ html.dark .stat-value .orange {
   gap: 4px;
   width: 100%;
   padding-bottom: 2px;
+  /* 扫描时格子的放大与光晕不能撑出滚动条，否则末尾会出现横向/纵向滚动条并造成跳动 */
+  overflow: hidden;
 }
 .heat-cell {
   position: relative;
