@@ -175,21 +175,15 @@ const statsJson = JSON.stringify({
             ></span>
           )
         )}
-        <div class="heat-naiwa" id="heat-naiwa" aria-hidden="true">
-          <span class="naiwa-flip">
-            <span class="naiwa-bob">
-              <img class="naiwa-img naiwa-walk" src="/images/naiwa/naiwa-walk.webp" alt="" draggable="false" decoding="async" />
-              <img class="naiwa-img naiwa-eat" src="/images/naiwa/naiwa-eat.webp" alt="" draggable="false" decoding="async" />
-              <img class="naiwa-img naiwa-happy" src="/images/naiwa/naiwa-happy.webp" alt="" draggable="false" decoding="async" />
-            </span>
-          </span>
+        <div class="heat-scan" id="heat-scan" aria-hidden="true">
+          <span class="heat-scan-beam"></span>
         </div>
       </div>
     </div>
     <div class="heat-foot">
       <span class="heat-hint">点亮的格子是发布文章的日子，悬停可以查看当天写了什么</span>
       <span class="heat-actions">
-        <button class="heat-replay" id="heat-replay" type="button" title="让奶蛙把蓝色格子再吃一遍" hidden>再吃一次</button>
+        <button class="heat-replay" id="heat-replay" type="button" title="再看一次扫描光效" hidden>再看一次</button>
         <span>共 {postsInHeatYear} 篇</span>
       </span>
     </div>
@@ -362,167 +356,44 @@ const statsJson = JSON.stringify({
           })
         }
 
-        /* ---------- 奶蛙吃格子 ---------- */
+        /* ---------- 扫描点亮 ---------- */
         const heat = root.querySelector<HTMLElement>('.heat')
-        const naiwa = root.querySelector<HTMLElement>('#heat-naiwa')
         const replay = root.querySelector<HTMLButtonElement>('#heat-replay')
-        const heatTip = document.getElementById('heat-tip')
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-        if (heat && naiwa) {
+        if (heat) {
           const heatEl = heat
-          const naiwaEl = naiwa
-          const heatWrap = heatEl.closest<HTMLElement>('.heat-wrap')
-          const targetsOf = () =>
-            Array.from(heatEl.querySelectorAll<HTMLElement>('.heat-cell[data-level]'))
-              .filter(
-                (cell) =>
-                  Number(cell.dataset.level) > 0 &&
-                  !cell.classList.contains('past') &&
-                  !cell.classList.contains('eaten'),
-              )
-              .sort((a, b) => (a.dataset.date || '').localeCompare(b.dataset.date || ''))
-          const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
-          let runId = 0
+          const duration = 1600
+          const beamWidth = 240
           let pending = 0
+          let doneTimer = 0
           let autoStarted = false
 
-          const clearRun = () => {
-            runId += 1
-            window.clearTimeout(pending)
-            naiwaEl.classList.remove('walking', 'eating', 'happy', 'left', 'is-visible')
-            naiwaEl.style.removeProperty('transform')
-            naiwaEl.style.removeProperty('transition-duration')
-            heatEl.querySelectorAll('.heat-cell.eaten').forEach((cell) => cell.classList.remove('eaten'))
-            heatEl.querySelectorAll('.heat-crumb').forEach((crumb) => crumb.remove())
-          }
-
-          const applyPos = (x: number, y: number, ms: number) => {
-            naiwaEl.style.transitionDuration = `${ms}ms`
-            naiwaEl.style.transform = `translate(${x}px, ${y}px)`
-          }
-
-          async function runNaiwa() {
-            clearRun()
-            const id = runId
-            const targets = targetsOf()
-            if (!targets.length) return
-
-            const scrolls = !!heatWrap && heatWrap.scrollWidth > heatWrap.clientWidth + 4
-            if (scrolls && heatWrap) {
-              // 窄屏上热力图会横向滚动，先把奶蛙和第一批蓝色格子带进视野
-              const firstRect = targets[0].getBoundingClientRect()
-              const wrapRect = heatWrap.getBoundingClientRect()
-              const center = firstRect.left - wrapRect.left + heatWrap.scrollLeft + firstRect.width / 2
-              heatWrap.scrollTo({ left: Math.max(0, center - 100), behavior: 'auto' })
-              await sleep(80)
-              if (id !== runId) return
-            }
-
-            // 从热力图左下角出发
-            const W = naiwaEl.offsetWidth
-            const H = naiwaEl.offsetHeight
-            let x = scrolls && heatWrap ? heatWrap.scrollLeft + 4 : 2
-            let y = Math.max(0, heatEl.clientHeight - H - 2)
-            naiwaEl.style.transition = 'none'
-            naiwaEl.style.transform = `translate(${x}px, ${y}px)`
-            naiwaEl.offsetHeight
-            naiwaEl.style.removeProperty('transition')
-            naiwaEl.classList.remove('left', 'eating', 'happy')
-            naiwaEl.classList.add('is-visible')
-
-            await sleep(260)
-            if (id !== runId) return
-
-            for (const cell of targets) {
-              if (id !== runId) return
-              if (scrolls && heatWrap) {
-                const check = cell.getBoundingClientRect()
-                const wrapRect = heatWrap.getBoundingClientRect()
-                const pad = 70
-                if (check.left < wrapRect.left + pad || check.right > wrapRect.right - pad) {
-                  const center = check.left - wrapRect.left + heatWrap.scrollLeft + check.width / 2
-                  heatWrap.scrollTo({ left: Math.max(0, center - heatWrap.clientWidth / 2), behavior: 'smooth' })
-                  await sleep(360)
-                  if (id !== runId) return
-                }
-              }
-              const heatRect = heatEl.getBoundingClientRect()
+          const primeCells = () => {
+            const width = Math.max(1, heatEl.clientWidth)
+            const span = width + beamWidth
+            heatEl.querySelectorAll<HTMLElement>('.heat-cell[data-level]').forEach((cell) => {
+              if (!(Number(cell.dataset.level) > 0) || cell.classList.contains('past')) return
               const cellRect = cell.getBoundingClientRect()
-              const tx = cellRect.left - heatRect.left + cellRect.width / 2 - W / 2
-              const ty = Math.max(0, cellRect.bottom - heatRect.top - H + 2)
-              const dx = tx - x
-              const dist = Math.hypot(dx, ty - y)
-              const moveMs = Math.min(520, Math.max(180, dist * 1.05))
-              if (Math.abs(dx) > 1) naiwaEl.classList.toggle('left', dx < 0)
-              naiwaEl.classList.remove('eating', 'happy')
-              naiwaEl.classList.add('walking')
-              applyPos(tx, ty, moveMs)
-              x = tx
-              y = ty
-              await sleep(moveMs + 40)
-              if (id !== runId) return
-
-              naiwaEl.classList.remove('walking')
-              naiwaEl.classList.add('eating')
-              cell.classList.add('eaten')
-              heatTip?.classList.remove('show')
-              heatTip?.setAttribute('aria-hidden', 'true')
-
-              // 蓝色格子飞进奶蛙嘴里
-              const crumb = document.createElement('span')
-              crumb.className = 'heat-crumb'
-              crumb.style.width = `${cellRect.width}px`
-              crumb.style.height = `${cellRect.height}px`
-              crumb.style.background = getComputedStyle(cell).backgroundColor
-              const startX = cellRect.left - heatRect.left + cellRect.width / 2
-              const startY = cellRect.top - heatRect.top + cellRect.height / 2
-              const mouthX = x + W * 0.577
-              const mouthY = y + H * 0.132
-              crumb.style.transform = `translate(${startX - cellRect.width / 2}px, ${startY - cellRect.height / 2}px)`
-              heatEl.appendChild(crumb)
-              const endTransform = `translate(${mouthX - cellRect.width / 2}px, ${mouthY - cellRect.height / 2}px) scale(0.15) rotate(160deg)`
-              if (typeof crumb.animate === 'function') {
-                const anim = crumb.animate(
-                  [
-                    {
-                      transform: `translate(${startX - cellRect.width / 2}px, ${startY - cellRect.height / 2}px) scale(1) rotate(0deg)`,
-                      opacity: 1,
-                    },
-                    {
-                      transform: `translate(${(startX + mouthX) / 2 - cellRect.width / 2}px, ${(startY + mouthY) / 2 - cellRect.height / 2 - 8}px) scale(0.9) rotate(70deg)`,
-                      opacity: 1,
-                      offset: 0.5,
-                    },
-                    { transform: endTransform, opacity: 0.25 },
-                  ],
-                  { duration: 280, easing: 'cubic-bezier(0.4, 0, 0.6, 1)', fill: 'forwards' },
-                )
-                anim.finished.then(() => crumb.remove()).catch(() => crumb.remove())
-              } else {
-                window.setTimeout(() => crumb.remove(), 300)
-              }
-              await sleep(300)
-              if (id !== runId) return
-              naiwaEl.classList.remove('eating')
-            }
-
-            // 吃饱了，开心蹦一下，再把格子还给热力图
-            naiwaEl.classList.add('happy')
-            await sleep(1000)
-            if (id !== runId) return
-            naiwaEl.classList.remove('happy', 'is-visible')
-            await sleep(320)
-            if (id !== runId) return
-            for (const cell of targets) {
-              if (id !== runId) return
-              cell.classList.remove('eaten')
-              await sleep(45)
-            }
+              const heatRect = heatEl.getBoundingClientRect()
+              const center = cellRect.left - heatRect.left + cellRect.width / 2
+              const delay = Math.max(0, Math.min(duration, (center / span) * duration))
+              cell.style.setProperty('--scan-delay', `${Math.round(delay)}ms`)
+            })
           }
 
-          const startRun = () => {
-            clearRun()
-            void runNaiwa()
+          const runScan = () => {
+            window.clearTimeout(pending)
+            window.clearTimeout(doneTimer)
+            heatEl.classList.remove('is-scanning')
+            // 强制重排，让同一元素上的动画可以重新播放
+            void heatEl.offsetWidth
+            primeCells()
+            heatEl.style.setProperty('--scan-end', `${heatEl.clientWidth}px`)
+            heatEl.style.setProperty('--scan-duration', `${duration}ms`)
+            heatEl.classList.add('is-scanning')
+            doneTimer = window.setTimeout(() => {
+              if (heatEl.isConnected) heatEl.classList.remove('is-scanning')
+            }, duration + 1000)
           }
 
           if (reduceMotion.matches) {
@@ -530,18 +401,18 @@ const statsJson = JSON.stringify({
           } else {
             if (replay) {
               replay.hidden = false
-              replay.addEventListener('click', startRun)
+              replay.addEventListener('click', runScan)
             }
             const schedule = (delay: number) => {
               window.clearTimeout(pending)
               pending = window.setTimeout(() => {
                 if (!heatEl.isConnected || reduceMotion.matches) return
-                startRun()
+                runScan()
               }, delay)
             }
             rangeButtons.forEach((button) => {
               button.addEventListener('click', () => {
-                clearRun()
+                heatEl.classList.remove('is-scanning')
                 schedule(420)
               })
             })
@@ -551,11 +422,11 @@ const statsJson = JSON.stringify({
                 autoStarted = true
                 io.disconnect()
                 if (!heatEl.isConnected || reduceMotion.matches) return
-                schedule(900)
+                schedule(700)
               },
               { threshold: 0.35 },
             )
-            io.observe(heat)
+            io.observe(heatEl)
           }
         }
       }
