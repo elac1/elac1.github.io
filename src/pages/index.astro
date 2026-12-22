@@ -362,7 +362,8 @@ const statsJson = JSON.stringify({
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
         if (heat) {
           const heatEl = heat
-          const duration = 1600
+          const duration = 2800
+          const pulse = 1800
           const beamWidth = 240
           let pending = 0
           let doneTimer = 0
@@ -390,10 +391,11 @@ const statsJson = JSON.stringify({
             primeCells()
             heatEl.style.setProperty('--scan-end', `${heatEl.clientWidth}px`)
             heatEl.style.setProperty('--scan-duration', `${duration}ms`)
+            heatEl.style.setProperty('--scan-pulse', `${pulse}ms`)
             heatEl.classList.add('is-scanning')
             doneTimer = window.setTimeout(() => {
               if (heatEl.isConnected) heatEl.classList.remove('is-scanning')
-            }, duration + 1000)
+            }, duration + pulse + 500)
           }
 
           if (reduceMotion.matches) {

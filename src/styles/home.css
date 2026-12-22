@@ -425,7 +425,7 @@ html.dark .heat-scan-beam {
   );
 }
 .heat.is-scanning .heat-scan-beam {
-  animation: heat-scan var(--scan-duration, 1600ms) linear both;
+  animation: heat-scan var(--scan-duration, 2800ms) linear both;
 }
 @keyframes heat-scan {
   0% {
@@ -444,24 +444,24 @@ html.dark .heat-scan-beam {
   }
 }
 .heat.is-scanning .heat-cell[data-level]:not([data-level='0']):not(.past) {
-  animation: heat-scan-cell 900ms ease-out var(--scan-delay, 0ms) both;
+  animation: heat-scan-cell var(--scan-pulse, 1800ms) ease-out var(--scan-delay, 0ms) both;
 }
 @keyframes heat-scan-cell {
   0% {
     box-shadow: 0 0 0 0 rgba(255, 161, 22, 0);
     transform: scale(1);
   }
-  18% {
+  14% {
     box-shadow:
       0 0 0 2px rgba(255, 255, 255, 0.9),
       0 0 14px 3px rgba(255, 170, 40, 0.85);
     transform: scale(1.35);
   }
-  55% {
+  70% {
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.5),
-      0 0 8px 2px rgba(255, 170, 40, 0.45);
-    transform: scale(1.16);
+      0 0 10px 2px rgba(255, 170, 40, 0.55);
+    transform: scale(1.22);
   }
   100% {
     box-shadow: 0 0 0 0 rgba(255, 161, 22, 0);
